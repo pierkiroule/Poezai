@@ -1,0 +1,290 @@
+[
+  {
+    "id": "F00001",
+    "parts": [
+      "Une barque sans rame",
+      "traverse",
+      "le plafond de la chambre."
+    ],
+    "options": [
+      [
+        "Une barque sans rame",
+        "Une plume égarée",
+        "La lumière du matin"
+      ],
+      [
+        "traverse",
+        "effleure",
+        "cherche"
+      ],
+      [
+        "le plafond de la chambre.",
+        "la frontière du sommeil.",
+        "les jardins du silence."
+      ]
+    ]
+  },
+  {
+    "id": "F00003",
+    "parts": [
+      "Dans le rêve,",
+      "ma montre donnait",
+      "l'heure des marées."
+    ],
+    "options": [
+      [
+        "Dans le rêve,",
+        "Au fond du grenier,",
+        "Par les nuits sans lune,"
+      ],
+      [
+        "ma montre donnait",
+        "une voix murmurait",
+        "le vent annonçait"
+      ],
+      [
+        "l'heure des marées.",
+        "le retour des oiseaux.",
+        "la fin des grandes chaleurs."
+      ]
+    ]
+  },
+  {
+    "id": "F00006",
+    "parts": [
+      "La nuit",
+      "avait laissé son manteau",
+      "sur une chaise trop petite."
+    ],
+    "options": [
+      [
+        "La nuit",
+        "L'hiver",
+        "Mon enfance"
+      ],
+      [
+        "avait laissé son manteau",
+        "avait oublié ses chaussures",
+        "avait déposé ses secrets"
+      ],
+      [
+        "sur une chaise trop petite.",
+        "au pied de la fenêtre.",
+        "dans un coin du jardin."
+      ]
+    ]
+  },
+  {
+    "id": "F00026",
+    "parts": [
+      "Au revers de la feuille,",
+      "une ville de nervures."
+    ],
+    "options": [
+      [
+        "Au revers de la feuille,",
+        "Sous la peau du monde,",
+        "Derrière les paupières,"
+      ],
+      [
+        "une ville de nervures.",
+        "un archipel de silence.",
+        "une carte des chemins oubliés."
+      ]
+    ]
+  },
+  {
+    "id": "F00033",
+    "parts": [
+      "Une tasse ébréchée",
+      "connaît",
+      "la forme exacte de nos matins."
+    ],
+    "options": [
+      [
+        "Une tasse ébréchée",
+        "La table de mon enfance",
+        "Une vieille photographie"
+      ],
+      [
+        "connaît",
+        "conserve",
+        "épouse"
+      ],
+      [
+        "la forme exacte de nos matins.",
+        "la géographie de nos absences.",
+        "le contour de nos habitudes."
+      ]
+    ]
+  },
+  {
+    "id": "F00041",
+    "parts": [
+      "Le calendrier",
+      "ne sait rien",
+      "de la durée d'une étreinte."
+    ],
+    "options": [
+      [
+        "Le calendrier",
+        "Le miroir",
+        "Le cadran solaire"
+      ],
+      [
+        "ne sait rien",
+        "ne dit rien",
+        "se souvient parfois"
+      ],
+      [
+        "de la durée d'une étreinte.",
+        "du poids d'un dimanche.",
+        "de la lenteur des adieux."
+      ]
+    ]
+  },
+  {
+    "id": "F00054",
+    "parts": [
+      "Le matin",
+      "avait la rugosité",
+      "d'une figue."
+    ],
+    "options": [
+      [
+        "Le matin",
+        "Ton silence",
+        "Le brouillard"
+      ],
+      [
+        "avait la rugosité",
+        "gardait la douceur",
+        "prenait la couleur"
+      ],
+      [
+        "d'une figue.",
+        "d'une pierre mouillée.",
+        "d'un fruit oublié."
+      ]
+    ]
+  },
+  {
+    "id": "F00060",
+    "parts": [
+      "Une lumière de laine",
+      "s'étend",
+      "sur les épaules."
+    ],
+    "options": [
+      [
+        "Une lumière de laine",
+        "Une chaleur de miel",
+        "Une ombre de velours"
+      ],
+      [
+        "s'étend",
+        "se pose",
+        "s'attarde"
+      ],
+      [
+        "sur les épaules.",
+        "au bord du lit.",
+        "dans le pli des rideaux."
+      ]
+    ]
+  },
+  {
+    "id": "F00066",
+    "parts": [
+      "Au fond du verre,",
+      "une étoile de calcaire."
+    ],
+    "options": [
+      [
+        "Au fond du verre,",
+        "Dans le creux de la main,",
+        "Sous la poussière des jours,"
+      ],
+      [
+        "une étoile de calcaire.",
+        "un éclat de rivière.",
+        "une constellation minuscule."
+      ]
+    ]
+  },
+  {
+    "id": "F00075",
+    "parts": [
+      "Quelque part,",
+      "une étoile disparue",
+      "continue d'arriver."
+    ],
+    "options": [
+      [
+        "Quelque part,",
+        "Bien au-delà des collines,",
+        "À l'autre bout du silence,"
+      ],
+      [
+        "une étoile disparue",
+        "une lettre perdue",
+        "une voix ancienne"
+      ],
+      [
+        "continue d'arriver.",
+        "cherche encore son chemin.",
+        "attend de nous rejoindre."
+      ]
+    ]
+  },
+  {
+    "id": "F00089",
+    "parts": [
+      "Le silence entre deux notes",
+      "n'appartient",
+      "à aucune d'elles."
+    ],
+    "options": [
+      [
+        "Le silence entre deux notes",
+        "Le chemin entre deux maisons",
+        "Le souffle entre deux mots"
+      ],
+      [
+        "n'appartient",
+        "ne répond",
+        "ne se donne"
+      ],
+      [
+        "à aucune d'elles.",
+        "à personne.",
+        "qu'au passant."
+      ]
+    ]
+  },
+  {
+    "id": "F00100",
+    "parts": [
+      "Et si le monde",
+      "avait",
+      "une doublure faite de commencements ?"
+    ],
+    "options": [
+      [
+        "Et si le monde",
+        "Et si le sommeil",
+        "Et si notre jardin"
+      ],
+      [
+        "avait",
+        "cachait",
+        "portait"
+      ],
+      [
+        "une doublure faite de commencements ?",
+        "une réserve de printemps ?",
+        "un passage vers l'invisible ?"
+      ]
+    ]
+  }
+]
