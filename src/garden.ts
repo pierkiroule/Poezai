@@ -47,4 +47,4 @@ export const garden = [
 ["Le proche","light","Le bout du monde commence parfois sur le rebord d'une fenêtre.","Une même rue peut contenir plusieurs voyages.","Le jardin change de pays avec la lumière.","Le proche aussi possède des territoires inconnus."],
 ["L'invisible","tide","Le vent dessine ce que l'œil ne peut saisir.","Les racines échangent des nouvelles sous nos pas.","Une odeur traverse les murs du souvenir.","Ce qui ne se voit pas peut modifier tout le paysage."],
 ["Le nouveau","spark","Le lendemain n'a pas encore choisi sa couleur.","Un mot nouveau peut déplacer une vieille image.","Le chemin invente sa courbe au-delà du regard.","La première page n'a pas besoin de connaître le livre."]]}
-]} as const;
+] as const;
