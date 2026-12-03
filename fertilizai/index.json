@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "objectif": 10000,
+  "total": 100,
+  "lots": [
+    {
+      "path": "corpus/lot-001.json",
+      "count": 100
+    }
+  ],
+  "statut": "edition_en_cours"
+}
