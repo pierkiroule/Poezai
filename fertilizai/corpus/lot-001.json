@@ -1,0 +1,702 @@
+[
+  {
+    "id": "F00001",
+    "texte": "Une barque sans rame traverse le plafond de la chambre.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00002",
+    "texte": "Je dormais du côté où les maisons n'ont pas de façade.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00003",
+    "texte": "Dans le rêve, ma montre donnait l'heure des marées.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00004",
+    "texte": "Quelqu'un replia le paysage avant que j'aie pu en sortir.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00005",
+    "texte": "Un cheval de buée attendait devant la boulangerie.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00006",
+    "texte": "La nuit avait laissé son manteau sur une chaise trop petite.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00007",
+    "texte": "Je reconnus la voix du puits à sa manière de prononcer les voyelles.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00008",
+    "texte": "Au réveil, il me manquait la couleur d'un escalier.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00009",
+    "texte": "Des jardins minuscules voyageaient dans les wagons vides.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00010",
+    "texte": "Il suffisait de fermer une porte pour que la montagne change de place.",
+    "theme": "onirisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00011",
+    "texte": "Une sardine en costume attend la fin du concert.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00012",
+    "texte": "Le facteur distribue aux statues des lettres écrites en neige.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00013",
+    "texte": "Dans le tiroir des couverts, un tonnerre de poche.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00014",
+    "texte": "Les parapluies ont voté pour une saison horizontale.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00015",
+    "texte": "À midi, une fourchette demanda la main de la rivière.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00016",
+    "texte": "Un point-virgule s'échappa du journal et fit son nid.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00017",
+    "texte": "Les chaises portent en secret des chaussures de bal.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00018",
+    "texte": "J'ai acheté trois kilomètres de silence au marchand de rubans.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00019",
+    "texte": "Le musée expose le dernier soupir d'une bicyclette.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00020",
+    "texte": "Quand le carrelage éternue, les carreaux changent de siècle.",
+    "theme": "surrealisme",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00021",
+    "texte": "Sous la ronce, la mûre s'habille lentement de nuit.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00022",
+    "texte": "La peau du bouleau garde la mémoire des hivers en minces feuillets.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00023",
+    "texte": "Une chenille mesure le monde avec la patience de son ventre.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00024",
+    "texte": "Le lichen écrit sans alphabet sur les pierres du chemin.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00025",
+    "texte": "Le jardinier ignore ce que le ver de terre sait de la pluie.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00026",
+    "texte": "Au revers de la feuille, une ville de nervures.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00027",
+    "texte": "Le peuplier ne retient du vent que sa façon de trembler.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00028",
+    "texte": "Une graine n'a jamais vu le soleil qu'elle prépare.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00029",
+    "texte": "Le bourdon emporte un peu de jaune dans le creux de ses pattes.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00030",
+    "texte": "La rivière rend aux galets la douceur qu'elle leur emprunte.",
+    "theme": "vivant",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00031",
+    "texte": "Le tablier de ma grand-mère avait des poches assez larges pour les vacances.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00032",
+    "texte": "J'ai gardé la petite clé, longtemps après la disparition de la serrure.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00033",
+    "texte": "Une tasse ébréchée connaît la forme exacte de nos matins.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00034",
+    "texte": "Dans l'album, les mains se tiennent encore après tant d'années.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00035",
+    "texte": "Ton écriture penche légèrement vers la fenêtre.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00036",
+    "texte": "Le linge séchait et nous n'avions pas encore appris à nous quitter.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00037",
+    "texte": "Il me revient de cette cuisine une odeur plutôt qu'un visage.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00038",
+    "texte": "Deux assiettes sur la table, et le monde à sa juste distance.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00039",
+    "texte": "Le grenier gardait nos tailles anciennes dans ses manteaux.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00040",
+    "texte": "J'entends encore le petit bruit de tes lunettes sur le bois.",
+    "theme": "intimite",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00041",
+    "texte": "Le calendrier ne sait rien de la durée d'une étreinte.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00042",
+    "texte": "Certaines années s'usent par le milieu.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00043",
+    "texte": "Le jour décroît sans froisser le visage des collines.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00044",
+    "texte": "L'horloge avance, mais la poussière choisit de rester.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00045",
+    "texte": "Entre deux étés, le banc avait appris à grisonner.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00046",
+    "texte": "Nous appelions avenir ce qui n'avait pas encore d'odeur.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00047",
+    "texte": "La ride est un chemin que la peau n'efface plus.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00048",
+    "texte": "Le soir descend d'un cran dans la couleur des murs.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00049",
+    "texte": "À quel instant le fruit cesse-t-il de mûrir pour devenir souvenir ?",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00050",
+    "texte": "Les saisons ne signent jamais leurs lettres d'adieu.",
+    "theme": "temps",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00051",
+    "texte": "Le cuivre du soleil résonne sur la langue.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00052",
+    "texte": "Une odeur de linge frais avait éclairci la pièce.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00053",
+    "texte": "Le violoncelle pose une main tiède sur le parquet.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00054",
+    "texte": "Le matin avait la rugosité d'une figue.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00055",
+    "texte": "Un rouge presque inaudible bordait les nuages.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00056",
+    "texte": "La menthe ouvre une fenêtre froide dans la bouche.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00057",
+    "texte": "Le froissement du papier sentait la noix.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00058",
+    "texte": "J'ai entendu la couleur de la pluie changer.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00059",
+    "texte": "La voix du soir avait le grain des poires mûres.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00060",
+    "texte": "Une lumière de laine s'étend sur les épaules.",
+    "theme": "sensations",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00061",
+    "texte": "Le ticket de caisse flotte comme une petite voile dans le caniveau.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00062",
+    "texte": "Le beurre attend que le couteau lui invente un horizon.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00063",
+    "texte": "Personne n'applaudit lorsque la machine à laver termine sa danse.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00064",
+    "texte": "Le trottoir brille aux endroits où les passants ont cessé de courir.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00065",
+    "texte": "La dernière marche est toujours un peu plus seule.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00066",
+    "texte": "Au fond du verre, une étoile de calcaire.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00067",
+    "texte": "Le rideau respire quand personne ne le regarde.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00068",
+    "texte": "La poussière rend visibles les chemins secrets de la lumière.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00069",
+    "texte": "On ouvre une orange et soudain la pièce est ailleurs.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00070",
+    "texte": "Une chaussette orpheline attend l'improbable retour de sa moitié.",
+    "theme": "quotidien",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00071",
+    "texte": "La galaxie tourne avec la discrétion d'une serrure lointaine.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00072",
+    "texte": "De quelle nuit sommes-nous la poussière éclairée ?",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00073",
+    "texte": "Une comète effleure le bord de nos calendriers.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00074",
+    "texte": "Le ciel n'a pas besoin de nous pour tenir debout.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00075",
+    "texte": "Quelque part, une étoile disparue continue d'arriver.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00076",
+    "texte": "La lune prête sa pâleur aux pierres qui ne demandent rien.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00077",
+    "texte": "Nos ombres sont de minuscules événements solaires.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00078",
+    "texte": "Un grain de sable contient assez de nuit pour un astronome.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00079",
+    "texte": "Le vide donne aux constellations la place de se répondre.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00080",
+    "texte": "La Terre emporte les dormeurs sans déranger leurs rêves.",
+    "theme": "cosmos",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00081",
+    "texte": "Il faut parfois une fenêtre fermée pour entendre le jardin.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00082",
+    "texte": "L'écho nous quitte en revenant.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00083",
+    "texte": "Un chemin peut s'élargir à mesure qu'on ralentit.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00084",
+    "texte": "Je cherche moins loin depuis que l'horizon recule.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00085",
+    "texte": "L'oubli conserve les contours de certaines choses.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00086",
+    "texte": "La source ne possède pas l'eau qu'elle offre.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00087",
+    "texte": "Une question peut abriter davantage qu'une réponse.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00088",
+    "texte": "Ce qui demeure a souvent changé de forme.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00089",
+    "texte": "Le silence entre deux notes n'appartient à aucune d'elles.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00090",
+    "texte": "On peut perdre son chemin sans perdre le paysage.",
+    "theme": "paradoxes",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00091",
+    "texte": "Une frontière dessinée à l'encre soluble.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00092",
+    "texte": "Le possible attend dans la marge du dessin.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00093",
+    "texte": "J'invente un alphabet dont chaque lettre serait une rencontre.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00094",
+    "texte": "Des îles de sens apparaissent lorsque la phrase se retire.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00095",
+    "texte": "L'invisible ne manque pas nécessairement de contours.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00096",
+    "texte": "Au milieu du blanc, une infime permission de tracer.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00097",
+    "texte": "La pensée emprunte parfois la forme d'un objet introuvable.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00098",
+    "texte": "Une idée sans domicile fixe traverse les métaphores.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00099",
+    "texte": "Le hasard a laissé un espace entre les deux définitions.",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  },
+  {
+    "id": "F00100",
+    "texte": "Et si le monde avait une doublure faite de commencements ?",
+    "theme": "imaginaire",
+    "origine": "generation_assistee_ia",
+    "statut": "candidat_editorial"
+  }
+]
