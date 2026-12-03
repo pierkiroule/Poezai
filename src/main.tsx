@@ -1,0 +1,22 @@
+import React,{useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import corpus from '../fertilizai/corpus/lot-001.json';
+import modules from '../fertilizai/modules/lot-001-pilote.json';
+import './style.css';
+type Entry={id:string;parts:string[];options:string[][]};
+type Saved={text:string;id:string;date:string};
+function read<T,>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+function write(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+const entries:Entry[]=corpus.map(c=>modules.find(m=>m.id===c.id)||{id:c.id,parts:[c.texte],options:[[c.texte]]});
+function App(){
+ const [index,I]=useState(0),[parts,P]=useState(entries[0].parts),[active,A]=useState(0),[tab,T]=useState('atelier'),[saved,S]=useState<Saved[]>(()=>read('poezai-herbier',[])),[personal,G]=useState<Record<string,string[]>>(()=>read('poezai-greffes',{})),[weights,W]=useState<Record<string,number>>(()=>read('poezai-choix',{})),[notice,N]=useState(''),[visited,V]=useState<number[]>([0]);
+ const entry=entries[index], text=parts.join(' ').trim(), key=entry.id+':'+active;
+ function select(i:number){I(i);P([...entries[i].parts]);A(0);V(v=>[...v,i]);N('')}
+ function next(){let candidates=entries.map((_,i)=>i).filter(i=>!visited.includes(i));if(!candidates.length){candidates=entries.map((_,i)=>i).filter(i=>i!==index);V([])}const modular=candidates.filter(i=>entries[i].parts.length>1);const pool=modular.length?modular:candidates;select(pool[Math.floor(Math.random()*pool.length)])}
+ function change(i:number,value:string){P(p=>p.map((x,j)=>i===j?value:x))}
+ function choose(value:string){change(active,value);const k=key+':'+value;const w={...weights,[k]:(weights[k]||0)+1};W(w);if(!write('poezai-choix',w))N('Stockage local indisponible.')}
+ function save(){if(!text)return;const s=[{text,id:entry.id,date:new Date().toISOString()},...saved.filter(x=>x.text!==text)];const g={...personal};parts.forEach((p,i)=>{const k=entry.id+':'+i;if(p.trim()&&!entry.options[i]?.includes(p)){g[k]=[p,...(g[k]||[]).filter(x=>x!==p)].slice(0,40)}});S(s);G(g);const ok=write('poezai-herbier',s);const ok2=write('poezai-greffes',g);N(ok&&ok2?'Vers conservé · greffes personnelles assimilées.':'Conservé pour cette session seulement.')}
+ const opts=[...new Set([...(personal[key]||[]),...(entry.options[active]||[])])].sort((a,b)=>Number((personal[key]||[]).includes(b))-Number((personal[key]||[]).includes(a))+(weights[key+':'+b]||0)*.01-(weights[key+':'+a]||0)*.01);
+ return <main><header><div><h1>Poezaï <span>•°</span></h1><small>La poésie pousse à partir de toi.</small></div><button className="quiet" onClick={()=>T(tab==='atelier'?'herbier':'atelier')}>{tab==='atelier'?'Herbier':'Atelier'}</button></header>{tab==='atelier'?<><p className="eyebrow">Une rencontre poétique · {entry.id}</p><section className="paper"><p className="verse">{text||'À toi de faire pousser le vers.'}</p><div className="stems">{parts.map((p,i)=><button key={i} className={'part '+(active===i?'active':'')} onClick={()=>{A(i);N('')}}>{p||'…'}</button>)}</div><p className="hint">Touche un fragment pour le transformer.</p></section><section className="grafts"><label htmlFor="edit">Ta greffe personnelle</label><textarea id="edit" value={parts[active]||''} onChange={e=>change(active,e.target.value)} rows={2}/>{opts.filter(x=>x!==parts[active]).map(x=><button className="graft" key={x} onClick={()=>choose(x)}><span>↳</span>{x}</button>)}{entry.parts.length===1&&<p className="hint">Vers encore non modularisé : réécriture libre.</p>}</section><div className="actions"><button className="primary" onClick={save}>Conserver et composter</button><button className="quiet" onClick={next}>Autre vers →</button></div><p role="status" className="hint">{notice}</p><details><summary>Explorer le corpus ({entries.length})</summary><div className="catalog">{corpus.map((c,i)=><button key={c.id} onClick={()=>select(i)}>{c.texte}</button>)}</div></details></>:<section><h2>Mon herbier</h2>{saved.length===0?<p>Les vers que tu conserves apparaîtront ici.</p>:saved.map((s,i)=><article key={s.date} className="paper"><p className="verse small">{s.text}</p><button className="quiet" onClick={()=>{const a=saved.filter((_,j)=>j!==i);S(a);write('poezai-herbier',a)}}>Retirer</button></article>)}</section>}<footer>Fertilizaï · 100 lignes candidates, 12 vers modulaires · Prototype local</footer></main>
+}
+createRoot(document.getElementById('root')!).render(<App/>);
