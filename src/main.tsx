@@ -4,6 +4,7 @@ import Bloom,{palettes,type Mood} from './Bloom';
 import {garden} from './garden';
 import corpus from '../fertilizai/corpus/lot-001.json';
 import './style.css';
+import Life from './Life';
 type Flower={id:string;text:string;seed:string;mood:Mood;visual:number;date:string;origin?:string};
 type Soil={flowers:Flower[];seen:string[];compost:string[];affinity:Record<string,number>;personal:Flower[]};
 const initial:Soil={flowers:[],seen:[],compost:[],affinity:{},personal:[]};
@@ -46,4 +47,5 @@ function App(){
  {tab==='receive'?<section className="library"><h1>Replanter un cadeau</h1><p>Colle le lien d’une floraison qui t’a été offerte.</p><textarea value={gift} onChange={e=>G(e.target.value)} rows={4} placeholder="Lien Poezaï…"/><button className="primary" onClick={receive}>Découvrir</button><button className="textbtn" onClick={home}>Retour au jardin</button></section>:null}
  <p className="status" role="status">{notice}</p><footer><button className="textbtn" onClick={()=>{T('receive');G('');N('');V(null)}}>Recevoir une floraison</button><span>Un jardin sans compte · {soil.personal.length} greffes personnelles</span></footer></main>
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+function Root(){const [legacy,setLegacy]=useState(false);return legacy?<><button onClick={()=>setLegacy(false)}>← Mon Poezaï</button><App/></>:<Life legacy={()=>setLegacy(true)}/>}
+createRoot(document.getElementById('root')!).render(<Root/>);
