@@ -8,13 +8,21 @@ import './sensitive.css';
 import './composer.css';
 import './wheel.css';
 type Result={text:string;question:string};
-type WheelState={circle:string[];chosen:string[];result:Result|null;learning:Learning;compost:number};
+const ENGINE_VERSION=2;
+type WheelState={engine?:number;circle:string[];chosen:string[];result:Result|null;learning:Learning;compost:number};
 type AppState=State&{wheel:WheelState};
 const distinct=(a:string[])=>[...new Set(a)];
 function initial():AppState{
  const g=load() as AppState,w=g.wheel;
- if(w&&Array.isArray(w.circle)&&w.circle.length===12&&new Set(w.circle).size===12&&w.circle.every(id=>!!byId(id))&&Array.isArray(w.chosen)&&w.chosen.length<=3&&w.chosen.every(id=>w.circle.includes(id))&&w.learning)return g;
- return {...g,wheel:{circle:draw(),chosen:[],result:null,learning:{},compost:0}};
+ if(w&&Array.isArray(w.circle)&&w.circle.length===12&&new Set(w.circle).size===12&&w.circle.every(id=>!!byId(id))&&Array.isArray(w.chosen)&&w.chosen.length<=3&&w.chosen.every(id=>w.circle.includes(id))&&w.learning){
+ if(w.engine===ENGINE_VERSION)return g;
+ if(w.result&&w.chosen.length===3){
+ const result=generate(w.chosen,distinct([...g.seen,w.result.text]),distinct([...(g.invitations||[]),w.result.question]));
+ if(result)return {...g,wheel:{...w,engine:ENGINE_VERSION,result},invitations:distinct([...(g.invitations||[]),result.question])};
+ }
+ return {...g,wheel:{...w,engine:ENGINE_VERSION,result:w.chosen.length===0?w.result:null,chosen:w.chosen.length===3?[]:w.chosen}};
+ }
+ return {...g,wheel:{engine:ENGINE_VERSION,circle:draw(),chosen:[],result:null,learning:{},compost:0}};
 }
 export default function WheelApp(){
  const [s,S]=useState(initial),[tab,T]=useState<'wheel'|'garden'>('wheel'),[detail,D]=useState<string|null>(null),[notice,N]=useState(''),[share,L]=useState('');
@@ -24,7 +32,7 @@ export default function WheelApp(){
  function choose(id:string){S(g=>{const a=g.wheel;if(a.result||!a.circle.includes(id))return g;const chosen=a.chosen.includes(id)?a.chosen.filter(x=>x!==id):[...a.chosen,id];if(chosen.length<3)return {...g,wheel:{...a,chosen}};const result=generate(chosen,g.seen,g.invitations||[]);if(!result)return {...g,wheel:{...a,chosen:chosen.slice(0,2)}};return {...g,wheel:{...a,chosen,result},invitations:distinct([...(g.invitations||[]),result.question])}});N('')}
  function finish(keep:boolean){S(g=>{const a=g.wheel;if(!a.result)return g;const learning={...a.learning};for(const id of a.chosen){const l=learning[id]||{kept:0,composted:0};learning[id]={kept:l.kept+(keep?1:0),composted:l.composted+(keep?0:1)}}
  const text=a.result.text,duplicate=g.plants.some(p=>normalize(p.poem)===normalize(text));const p={...makePlant([fresh('free',text)]),poem:text,invitation:a.result.question,symbols:[...a.chosen]};
- return {...g,plants:keep&&!duplicate?[p,...g.plants]:g.plants,seen:distinct([...g.seen,text]),wheel:{circle:draw(a.circle,learning),chosen:[],result:null,learning,compost:a.compost+(keep?0:1)}}});N(keep?'Cueillie dans ton jardin.':'Confiée au compost.')}
+ return {...g,plants:keep&&!duplicate?[p,...g.plants]:g.plants,seen:distinct([...g.seen,text]),wheel:{engine:ENGINE_VERSION,circle:draw(a.circle,learning),chosen:[],result:null,learning,compost:a.compost+(keep?0:1)}}});N(keep?'Cueillie dans ton jardin.':'Confiée au compost.')}
  function renew(){S(g=>({...g,wheel:{...g.wheel,circle:draw(g.wheel.circle,g.wheel.learning),chosen:[],result:null}}));N('')}
  async function offer(p:Plant){const url=location.origin+location.pathname+'#graine='+shareToken([fresh('free',p.poem)]);L(url);try{if(navigator.share){await navigator.share({title:'Un Poezaï pour toi',text:p.poem,url});N('Graine partagée.')}else if(navigator.clipboard){await navigator.clipboard.writeText(url);N('Lien copié.')}}catch{N('Tu peux copier le lien affiché.')}}
  const art=(n:number,growth:number,still=false,bloom=false)=><MineralArt seed={n} hue={n%360} form={Math.floor(n/360)%8} growth={growth} still={still} bloom={bloom}/>;
