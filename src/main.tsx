@@ -1,4 +1,4 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import SensitiveApp from './SensitiveApp';
-createRoot(document.getElementById('root')!).render(<SensitiveApp/>);
+import ComposerApp from './ComposerApp';
+createRoot(document.getElementById('root')!).render(<ComposerApp/>);
