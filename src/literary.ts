@@ -37,33 +37,11 @@ work('marceline','Les Roses de Saadi','Poésies inédites','1860','Les Roses de 
 work('mallarme','Brise marine','Poésies','1899','Brise marine','mer livre oiseau voyage liberté voile vent départ horizon','Fuir ! là-bas fuir ! Je sens que des oiseaux sont ivres\nD’être parmi l’écume inconnue et les cieux !'),
 work('duBellay','Heureux qui, comme Ulysse','Les Regrets','1558','Les Regrets/31','voyage retour maison terre racine cabane chemin nostalgie','Heureux qui, comme Ulysse, a fait un beau voyage,\nOu comme cestuy-là qui conquit la toison,\nEt puis est retourné, plein d’usage et raison,\nVivre entre ses parents le reste de son âge !')
 ];
-const suggestions=[
-'Et si ces mots parlaient un peu de toi ?',
-'Et si tu laissais ces mots résonner en toi ?',
-'Peut-être que ces vers prendront une couleur particulière pour toi…',
-'Et si cette poésie rencontrait quelque chose de ton vécu ?',
-'Et si tu te laissais un instant emporter par ces mots ?',
-'Peut-être qu’un mot restera près de toi…',
-'Et si cette image faisait doucement son chemin en toi ?',
-'Et si ces mots t’accompagnaient aujourd’hui ?',
-'Peut-être que ces vers résonneront autrement au fil de ta journée…',
-'Et si tu laissais venir ce qui vient, à la lecture de ces mots ?',
-'Peut-être y a-t-il dans ces mots quelque chose qui te ressemble…',
-'Et si cette poésie ouvrait une petite fenêtre en toi ?',
-'Et si tu pouvais simplement accueillir ce que ces mots éveillent ?',
-'Peut-être que ces mots trouveront leur place, à leur manière…',
-'Et si ces vers devenaient, pour un instant, un peu les tiens ?',
-'Et si tu laissais cette poésie te toucher, sans chercher à savoir pourquoi ?',
-'Peut-être qu’une image t’accompagnera encore un peu…',
-'Et si ces mots rencontraient ton histoire d’une manière inattendue ?',
-'Et si tu laissais cette poésie te parler à sa façon ?',
-'Peut-être que rien ne vient, et c’est très bien aussi…'
-];
 const norm=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
 const tokens=(s:string)=>norm(s).split(/\s+/).filter(w=>w.length>3);
 const cacheKey='poezai-literary-v1';
 function cache():Record<string,string>{try{return JSON.parse(localStorage.getItem(cacheKey)||'{}')||{}}catch{return {}}}
-export function invitation(previous:string[]=[]){const fresh=suggestions.filter(q=>!previous.slice(-19).includes(q));const p=fresh.length?fresh:suggestions;return p[Math.floor(Math.random()*p.length)]}
+export function invitation(_previous:string[]=[]){return 'Ces mots résonnent-ils en toi ?'}
 async function source(w:Work):Promise<{text:string;url:string}>{
  const saved=cache();if(saved[w.url])return {text:saved[w.url],url:w.url};
  const title=decodeURIComponent(w.url.split('/wiki/')[1]).replace(/_/g,' ');
@@ -83,13 +61,28 @@ async function source(w:Work):Promise<{text:string;url:string}>{
  }catch{}finally{clearTimeout(timer)}
  return {text:w.excerpt,url:w.url};
 }
-export async function discover(ids:string[],seen:string[],previous:string[]):Promise<Reading>{
+export type Reaction={url:string;liked:boolean;date:string};
+export function sensitivity(reactions:Reaction[]){
+ const counts=new Map<string,{name:string;yes:number;total:number}>();
+ const themes=new Map<string,{name:string;yes:number;total:number}>();
+ const families:Record<string,string[]>={'Nature':['nature','arbre','forêt','terre','jardin','fleur','herbe'],'Lumière et ciel':['lumière','ciel','lune','étoile','soleil','aube'],'Eau et paysages':['eau','mer','rivière','lac','pluie','vague','rivage'],'Voyage et liberté':['voyage','chemin','liberté','envol','horizon','passage'],'Mémoire et temps':['mémoire','temps','souvenir','passé','attente'],'Liens et tendresse':['lien','amour','tendresse','cadeau'],'Musique et sensations':['musique','chant','voix','sensation','parfum','couleur','écoute'],'Rêverie et imaginaire':['rêve','imagination','art','regard','âme']};
+ function increment(map:Map<string,{name:string;yes:number;total:number}>,name:string,liked:boolean){const n=map.get(name)||{name,yes:0,total:0};map.set(name,{name,yes:n.yes+(liked?1:0),total:n.total+1})}
+ for(const reaction of reactions){const w=works.find(x=>x.url===reaction.url);if(!w)continue;increment(counts,w.author,reaction.liked);const tags=new Set(tokens(w.tags));for(const [name,words] of Object.entries(families))if(words.some(word=>tags.has(norm(word))))increment(themes,name,reaction.liked)}
+ const sort=(m:typeof counts)=>[...m.values()].filter(x=>x.yes>0).sort((a,b)=>b.yes-a.yes||b.yes/b.total-a.yes/a.total).slice(0,4);
+ return {authors:sort(counts),themes:sort(themes)};
+}
+export async function discover(ids:string[],seen:string[],_previous:string[],reactions:Reaction[]=[]):Promise<Reading>{
  const seeds=ids.map(byId).filter(Boolean);
- const used=new Set(seen.map(norm));
- const ranked=works.map(w=>{const words=new Set(tokens(w.tags+' '+w.excerpt));const score=seeds.reduce((sum,s)=>{if(!s)return sum;const exact=tokens(s.name);const assoc=tokens(s.theme+' '+s.image);return sum+exact.filter(t=>words.has(t)).length*5+assoc.filter(t=>words.has(t)).length*2},0);return {w,score:score+(used.has(norm(w.excerpt))?-30:0)+Math.random()*1.7}}).sort((a,b)=>b.score-a.score);
+ const used=new Set(seen.map(norm));const saved=cache();
+ const reacted=new Set(reactions.map(r=>r.url));
+ const history=works.filter(w=>!reacted.has(w.url)&&!used.has(norm(w.excerpt))&&(!saved[w.url]||!used.has(norm(saved[w.url]))));
+ const pool=history.length?history:works;
+ const preferences=sensitivity(reactions);
+ const explore=Math.random()<.3;
+ const ranked=pool.map(w=>{const words=new Set(tokens(w.tags+' '+w.excerpt));const relevance=seeds.reduce((sum,s)=>{if(!s)return sum;return sum+tokens(s.name).filter(t=>words.has(t)).length*5+tokens(s.theme+' '+s.image).filter(t=>words.has(t)).length*2},0);const author=preferences.authors.find(a=>a.name===w.author);const personal=author?(author.yes/(author.total+2))*2:0;const recent=reactions.slice(-5).some(r=>r.url===w.url);return {w,score:relevance+(explore?0:personal)+(recent?-12:0)+Math.random()*(explore?6:2)}}).sort((a,b)=>b.score-a.score);
  const w=ranked[0].w;const original=await source(w);
  const {tags,excerpt,...credit}=w;
- return {text:original.text,question:invitation(previous),credit:{...credit,url:original.url}};
+ return {text:original.text,question:invitation(),credit:{...credit,url:original.url}};
 }
 export function encodeReading(r:Reading){return btoa(Array.from(new TextEncoder().encode(JSON.stringify(r)),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 export function decodeReading(token:string):Reading{if(token.length>16000)throw Error('Lien trop long');const r=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(typeof r.text!=='string'||r.text.length>2000||typeof r.question!=='string'||r.question.length>300)throw Error('Lien invalide');if(r.credit){const c=r.credit;for(const k of ['author','dates','title','collection','year','bio','url'])if(typeof c[k]!=='string'||c[k].length>1000)throw Error('Crédit invalide');if(!c.url.startsWith('https://fr.wikisource.org/wiki/'))throw Error('Source invalide')}return r}
