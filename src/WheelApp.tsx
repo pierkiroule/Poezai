@@ -8,7 +8,7 @@ import './sensitive.css';
 import './composer.css';
 import './wheel.css';
 type Result={text:string;question:string};
-const ENGINE_VERSION=2;
+const ENGINE_VERSION=3;
 type WheelState={engine?:number;circle:string[];chosen:string[];result:Result|null;learning:Learning;compost:number};
 type AppState=State&{wheel:WheelState};
 const distinct=(a:string[])=>[...new Set(a)];
@@ -29,7 +29,7 @@ export default function WheelApp(){
  const w=s.wheel,result=w.result,seed=hash(w.chosen.join('|')+(result?.text||''));
  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{N('Stockage local indisponible.')}},[s]);
  useEffect(()=>{const token=location.hash.match(/^#graine=(.+)$/)?.[1];if(!token)return;try{const text=poem(readToken(token));S(g=>{const question=resonate(text,g.invitations||[]).question;return {...g,wheel:{...g.wheel,chosen:[],result:{text,question}}}});history.replaceState(null,'',location.pathname+location.search)}catch{N('Cette graine ne peut pas être ouverte.')}},[]);
- function choose(id:string){S(g=>{const a=g.wheel;if(a.result||!a.circle.includes(id))return g;const chosen=a.chosen.includes(id)?a.chosen.filter(x=>x!==id):[...a.chosen,id];if(chosen.length<3)return {...g,wheel:{...a,chosen}};const result=generate(chosen,g.seen,g.invitations||[]);if(!result)return {...g,wheel:{...a,chosen:chosen.slice(0,2)}};return {...g,wheel:{...a,chosen,result},invitations:distinct([...(g.invitations||[]),result.question])}});N('')}
+ function choose(id:string){S(g=>{const a=g.wheel;if(a.result||!a.circle.includes(id))return g;const chosen=a.chosen.includes(id)?a.chosen.filter(x=>x!==id):[...a.chosen,id];if(chosen.length<3)return {...g,wheel:{...a,chosen}};const result=generate(chosen,g.seen,g.invitations||[]);if(!result)return {...g,wheel:{...a,circle:draw(a.circle,a.learning),chosen:[],result:null}};return {...g,wheel:{...a,chosen,result},invitations:distinct([...(g.invitations||[]),result.question])}});N('')}
  function finish(keep:boolean){S(g=>{const a=g.wheel;if(!a.result)return g;const learning={...a.learning};for(const id of a.chosen){const l=learning[id]||{kept:0,composted:0};learning[id]={kept:l.kept+(keep?1:0),composted:l.composted+(keep?0:1)}}
  const text=a.result.text,duplicate=g.plants.some(p=>normalize(p.poem)===normalize(text));const p={...makePlant([fresh('free',text)]),poem:text,invitation:a.result.question,symbols:[...a.chosen]};
  return {...g,plants:keep&&!duplicate?[p,...g.plants]:g.plants,seen:distinct([...g.seen,text]),wheel:{engine:ENGINE_VERSION,circle:draw(a.circle,learning),chosen:[],result:null,learning,compost:a.compost+(keep?0:1)}}});N(keep?'Cueillie dans ton jardin.':'Confiée au compost.')}
