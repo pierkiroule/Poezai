@@ -1,5 +1,5 @@
 import {normalize} from './composer';
-import {scenes} from './metaphorScenes';
+import {semanticBook} from './semanticPoetry';
 export type SymbolSeed={id:string;emoji:string;name:string;noun:string;action:string;image:string;theme:string;question:string};
 const raw=[
 ['🌙','lune','La lune','veille sur','la clarté de la nuit','mystère','laisser mûrir dans le silence'],
@@ -133,12 +133,6 @@ export function draw(previous:string[]=[],learning:Learning={}):string[]{
 export function generate(ids:string[],seen:string[],questions:string[]){
  const chosen=ids.map(byId).filter((s):s is SymbolSeed=>!!s);
  if(chosen.length!==3||new Set(ids).size!==3)return null;
- const used=new Set(seen.map(normalize)),qUsed=new Set(questions.map(normalize));
- const candidates=scenes(chosen).filter(x=>!used.has(normalize(x.text)));
- if(!candidates.length)return null;
- const ranked=candidates.map(x=>({x,rank:x.score+Math.random()*2+(x.questions.some(q=>!qUsed.has(normalize(q)))?1.5:0)-Math.min(3,seen.slice(-12).filter(p=>normalize(p).includes(normalize(x.text).split(' ').slice(0,4).join(' '))).length)})).sort((a,b)=>b.rank-a.rank);
- const scene=ranked[0].x;
- const fresh=scene.questions.filter(q=>!qUsed.has(normalize(q)));
- const pool=fresh.length?fresh:scene.questions;
- return {text:scene.text,question:pool[Math.floor(Math.random()*pool.length)]};
+ const result=semanticBook(chosen,new Set(seen.map(normalize)),new Set(questions.map(normalize)),normalize);
+ return result?{text:result.text,question:result.question}:null;
 }
