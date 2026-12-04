@@ -134,7 +134,7 @@ const frames=[
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>'Entre '+a.name+' et '+b.name+', '+c.noun.toLowerCase()+' invente un passage '+k+'.',
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>a.noun+' confie à '+b.image+' un peu de '+c.image.replace(/^l[ae] |^les |^l’/,'')+' '+k+'.',
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>'Si '+a.noun.toLowerCase()+' rencontrait '+b.image+', '+c.noun.toLowerCase()+' pourrait en faire un paysage '+k+'.',
- (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>a.noun+' se souvient de '+b.image+' tandis que '+c.noun.toLowerCase()+' dessine une autre rive.',
+ (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>a.noun+' se souvient de '+b.image+' tandis que '+c.noun.toLowerCase()+' dessine une autre rive '+k+'.',
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>'Dans '+b.image+', '+a.noun.toLowerCase()+' découvre '+c.image+' '+k+'.',
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>a.noun+' et '+b.noun.toLowerCase()+' se rencontrent : '+c.image+' prend une forme nouvelle '+k+'.',
  (a:SymbolSeed,b:SymbolSeed,c:SymbolSeed,k:string)=>'Il suffit parfois de '+a.image+' pour que '+b.noun.toLowerCase()+' révèle '+c.image+' '+k+'.'
@@ -146,7 +146,7 @@ export function generate(ids:string[],seen:string[],questions:string[]){
  const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].sort(()=>Math.random()-.5);
  const candidates:string[]=[];
  // Explicitly mention the second symbol even when its verb alone would not identify it.
- for(const order of perms){const [a,b,c]=order.map(i=>chosen[i]);for(let f=0;f<frames.length;f++){if(f===0)continue;for(const tail of tails)candidates.push(frames[f](a,b,c,tail))}}
+ for(const order of perms){const [a,b,c]=order.map(i=>chosen[i]);for(let f=0;f<frames.length;f++){if(f===0||f===2)continue;for(const tail of tails)candidates.push(frames[f](a,b,c,tail))}}
  const fresh=candidates.filter(t=>!used.has(normalize(t)));
  if(!fresh.length)return null;
  const text=fresh[Math.floor(Math.random()*fresh.length)];
@@ -159,7 +159,7 @@ export function generate(ids:string[],seen:string[],questions:string[]){
  'Dans ta vie, quelle place aimerais-tu donner à '+a.theme+', à '+b.theme+' et à '+c.theme+' ?'
  ];
  // Use natural article constructions and keep the invitation open, rather than a prediction.
- const natural=qs.filter((_,i)=>i===1||i===2||i===4);
+ const natural=[...qs.filter((_,i)=>i===1||i===2), 'Qu’aimerais-tu '+c.question+' en laissant cette image de '+a.name+' et de '+b.name+' t’accompagner ?', 'Que pourrait changer dans ton regard sur la vie cette rencontre entre '+a.name+', '+b.name+' et '+c.name+' ?', 'Si cette poésie ouvrait un passage dans ton quotidien, qu’aimerais-tu y découvrir ?', 'À quel moment de ton existence ces trois images pourraient-elles faire écho ?'];
  const available=natural.filter(q=>!qUsed.has(normalize(q)));
  const question=(available.length?available:natural)[Math.floor(Math.random()*(available.length||natural.length))];
  return {text,question};
