@@ -1,7 +1,8 @@
 import {byId} from './symbolWheel';
-export type Credit={author:string;dates:string;title:string;collection:string;year:string;url:string;bio:string};
+import corpus from './corpus.generated.json';
+export type Credit={author:string;dates:string;title:string;collection:string;year:string;url:string;bio:string;revision?:number;license?:string};
 export type Reading={text:string;question:string;credit?:Credit};
-type Work=Credit&{tags:string;excerpt:string};
+type Work=Credit&{tags:string;excerpt:string;symbols?:string[];id?:string};
 const authors={
  hugo:['Victor Hugo','1802–1885','Figure majeure du romantisme français, il explore la nature, la mémoire, les liens humains et les grandes questions de l’existence.'],
  verlaine:['Paul Verlaine','1844–1896','Poète de la musicalité et des nuances, il privilégie les impressions fugitives et les paysages intérieurs.'],
@@ -15,7 +16,7 @@ const authors={
  duBellay:['Joachim du Bellay','1522–1560','Poète de la Renaissance et membre de la Pléiade, il évoque notamment le voyage, le retour et l’attachement aux lieux.']
 };
 const work=(a:keyof typeof authors,title:string,collection:string,year:string,page:string,tags:string,excerpt:string):Work=>({author:authors[a][0],dates:authors[a][1],bio:authors[a][2],title,collection,year,url:'https://fr.wikisource.org/wiki/'+encodeURIComponent(page.replace(/ /g,'_')),tags,excerpt});
-export const works:Work[]=[
+const starter:Work[]=[
 work('hugo','Demain, dès l’aube','Les Contemplations','1856','Demain, dès l’aube','aube chemin montagne forêt voyage marche attente souvenir lien silence présence','Demain, dès l’aube, à l’heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m’attends.\nJ’irai par la forêt, j’irai par la montagne.'),
 work('hugo','Fenêtres ouvertes','L’Art d’être grand-père','1877','Fenêtres ouvertes','fenêtre oiseau bruit chant lumière matin maison enfant écoute','J’entends des voix. Lueurs à travers ma paupière.\nUne cloche est en branle à l’église Saint-Pierre.\nCris des baigneurs. Plus près ! plus loin ! non, par ici !'),
 work('hugo','Aux arbres','Les Contemplations','1856','Aux arbres','arbre forêt terre feuille racine nature écoute solitude lien','Arbres de la forêt, vous connaissez mon âme !\nAu gré des envieux, la foule loue et blâme ;\nVous me connaissez, vous !'),
@@ -39,50 +40,37 @@ work('duBellay','Heureux qui, comme Ulysse','Les Regrets','1558','Les Regrets/31
 ];
 const norm=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
 const tokens=(s:string)=>norm(s).split(/\s+/).filter(w=>w.length>3);
-const cacheKey='poezai-literary-v1';
-function cache():Record<string,string>{try{return JSON.parse(localStorage.getItem(cacheKey)||'{}')||{}}catch{return {}}}
-export function invitation(_previous:string[]=[]){return 'Ces mots résonnent-ils en toi ?'}
-async function source(w:Work):Promise<{text:string;url:string}>{
- const saved=cache();if(saved[w.url])return {text:saved[w.url],url:w.url};
- const title=decodeURIComponent(w.url.split('/wiki/')[1]).replace(/_/g,' ');
- const query=new URLSearchParams({action:'parse',page:title,prop:'text',format:'json',origin:'*',redirects:'1',disableeditsection:'1'});
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
- try{
- const response=await fetch('https://fr.wikisource.org/w/api.php?'+query,{signal:controller.signal});
- if(!response.ok)throw Error('source');
- const data=await response.json();const html=data?.parse?.text?.['*'];if(typeof html!=='string')throw Error('source');
- const doc=new DOMParser().parseFromString(html,'text/html');
- const blocks=Array.from(doc.querySelectorAll('.poem, .poem p'));
- const lines=blocks.flatMap(el=>{const clone=el.cloneNode(true) as HTMLElement;clone.querySelectorAll('sup,.reference,.mw-editsection,.ws-pagenum,.pagenum').forEach(x=>x.remove());clone.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));return (clone.textContent||'').split('\n').map(l=>l.trim()).filter(l=>l.length>8&&l.length<180)});
- // Use a matching original passage, never a search snippet or unrelated page.
- const anchor=norm(w.excerpt.split('\n')[0]).replace(/\s+/g,' ').trim();
- const start=lines.findIndex(l=>norm(l).replace(/\s+/g,' ').trim()===anchor);
- if(start>=0){const count=w.excerpt.split('\n').length;const text=lines.slice(start,start+count).join('\n');if(text.length>20){saved[w.url]=text;try{localStorage.setItem(cacheKey,JSON.stringify(saved))}catch{}return {text,url:w.url}}}
- }catch{}finally{clearTimeout(timer)}
- return {text:w.excerpt,url:w.url};
+export const works:Work[]=[...(corpus as Work[]),...starter];
+const direct:Record<string,string>={'0':'lune','3':'mer vague onde flot','10':'temps heure','12':'soleil rayon','13':'pluie pleut','14':'vent souffle brise','21':'pont','22':'fenêtre','27':'couleur peinture','29':'cloche','40':'étoile astre','43':'montagne mont','47':'arbre forêt bois','48':'herbe blé','62':'oiseau rossignol','94':'barque bateau','97':'chemin sentier route','98':'maison cabane','104':'musique chant luth'};
+function index(w:Work){if(w.symbols?.length)return w.symbols;const words=new Set(norm(w.excerpt).split(/\s+/));return Array.from({length:121},(_,i)=>String(i)).filter(id=>{const symbol=byId(id);return !!symbol&&norm(direct[id]||symbol.name).split(/\s+/).some(t=>t.length>2&&words.has(t))})}
+const indexed=works.map(w=>({w,ids:index(w)})).filter(x=>x.ids.length);
+export function literaryDraw(previous:string[]=[],seen:string[]=[]){
+ const used=new Set(seen.map(norm));const fresh=indexed.filter(x=>!used.has(norm(x.w.excerpt)));
+ const pool=fresh.length?fresh:indexed;
+ const counts=new Map<string,number>();for(const x of pool)for(const id of x.ids)counts.set(id,(counts.get(id)||0)+1);
+ return [...counts].map(([id,n])=>({id,score:Math.random()*3+Math.log1p(n)*.4-(previous.includes(id)?3:0)})).sort((a,b)=>b.score-a.score).slice(0,12).map(x=>x.id);
 }
-export type Reaction={url:string;liked:boolean;date:string};
+export function invitation(_previous:string[]=[]){return 'Ces mots résonnent-ils en toi ?'}
+export type Reaction={url:string;liked:boolean;date:string;text?:string};
 export function sensitivity(reactions:Reaction[]){
  const counts=new Map<string,{name:string;yes:number;total:number}>();
  const themes=new Map<string,{name:string;yes:number;total:number}>();
  const families:Record<string,string[]>={'Nature':['nature','arbre','forêt','terre','jardin','fleur','herbe'],'Lumière et ciel':['lumière','ciel','lune','étoile','soleil','aube'],'Eau et paysages':['eau','mer','rivière','lac','pluie','vague','rivage'],'Voyage et liberté':['voyage','chemin','liberté','envol','horizon','passage'],'Mémoire et temps':['mémoire','temps','souvenir','passé','attente'],'Liens et tendresse':['lien','amour','tendresse','cadeau'],'Musique et sensations':['musique','chant','voix','sensation','parfum','couleur','écoute'],'Rêverie et imaginaire':['rêve','imagination','art','regard','âme']};
  function increment(map:Map<string,{name:string;yes:number;total:number}>,name:string,liked:boolean){const n=map.get(name)||{name,yes:0,total:0};map.set(name,{name,yes:n.yes+(liked?1:0),total:n.total+1})}
- for(const reaction of reactions){const w=works.find(x=>x.url===reaction.url);if(!w)continue;increment(counts,w.author,reaction.liked);const tags=new Set(tokens(w.tags));for(const [name,words] of Object.entries(families))if(words.some(word=>tags.has(norm(word))))increment(themes,name,reaction.liked)}
+ for(const reaction of reactions){const w=works.find(x=>x.url===reaction.url&&(!reaction.text||x.excerpt===reaction.text));if(!w)continue;increment(counts,w.author,reaction.liked);const tags=new Set(tokens(w.tags));for(const [name,words] of Object.entries(families))if(words.some(word=>tags.has(norm(word))))increment(themes,name,reaction.liked)}
  const sort=(m:typeof counts)=>[...m.values()].filter(x=>x.yes>0).sort((a,b)=>b.yes-a.yes||b.yes/b.total-a.yes/a.total).slice(0,4);
  return {authors:sort(counts),themes:sort(themes)};
 }
 export async function discover(ids:string[],seen:string[],_previous:string[],reactions:Reaction[]=[]):Promise<Reading>{
- const seeds=ids.map(byId).filter(Boolean);
- const used=new Set(seen.map(norm));const saved=cache();
- const reacted=new Set(reactions.map(r=>r.url));
- const history=works.filter(w=>!reacted.has(w.url)&&!used.has(norm(w.excerpt))&&(!saved[w.url]||!used.has(norm(saved[w.url]))));
- const pool=history.length?history:works;
- const preferences=sensitivity(reactions);
- const explore=Math.random()<.3;
- const ranked=pool.map(w=>{const words=new Set(tokens(w.tags+' '+w.excerpt));const relevance=seeds.reduce((sum,s)=>{if(!s)return sum;return sum+tokens(s.name).filter(t=>words.has(t)).length*5+tokens(s.theme+' '+s.image).filter(t=>words.has(t)).length*2},0);const author=preferences.authors.find(a=>a.name===w.author);const personal=author?(author.yes/(author.total+2))*2:0;const recent=reactions.slice(-5).some(r=>r.url===w.url);return {w,score:relevance+(explore?0:personal)+(recent?-12:0)+Math.random()*(explore?6:2)}}).sort((a,b)=>b.score-a.score);
- const w=ranked[0].w;const original=await source(w);
- const {tags,excerpt,...credit}=w;
- return {text:original.text,question:invitation(),credit:{...credit,url:original.url}};
+ const used=new Set(seen.map(norm));const matches=indexed.map(x=>({...x,coverage:ids.filter(id=>x.ids.includes(id)).length})).filter(x=>x.coverage>0);
+ if(!matches.length)throw Error('Aucun fragment associé');
+ const novel=matches.filter(x=>!used.has(norm(x.w.excerpt)));
+ const pool=novel.length?novel:matches;
+ const max=Math.max(...pool.map(x=>x.coverage));const relevant=pool.filter(x=>x.coverage===max);
+ const prefs=sensitivity(reactions);const explore=Math.random()<.3;
+ const ranked=relevant.map(({w})=>({w,score:Math.random()*2+(explore?0:(prefs.authors.find(a=>a.name===w.author)?.yes||0)*.05)-(reactions.slice(-5).some(r=>r.text===w.excerpt)?4:0)})).sort((a,b)=>b.score-a.score);
+ const {tags,excerpt,symbols,id,...credit}=ranked[0].w;
+ return {text:excerpt,question:invitation(),credit};
 }
 export function encodeReading(r:Reading){return btoa(Array.from(new TextEncoder().encode(JSON.stringify(r)),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 export function decodeReading(token:string):Reading{if(token.length>16000)throw Error('Lien trop long');const r=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(typeof r.text!=='string'||r.text.length>2000||typeof r.question!=='string'||r.question.length>300)throw Error('Lien invalide');if(r.credit){const c=r.credit;for(const k of ['author','dates','title','collection','year','bio','url'])if(typeof c[k]!=='string'||c[k].length>1000)throw Error('Crédit invalide');if(!c.url.startsWith('https://fr.wikisource.org/wiki/'))throw Error('Source invalide')}return r}
