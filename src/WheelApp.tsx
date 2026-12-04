@@ -2,24 +2,24 @@ import React,{useEffect,useState} from 'react';
 import MineralArt from './MineralArt';
 import {hash} from './life';
 import {key,load,normalize,fresh,makePlant,readToken,poem,type State,type Plant} from './composer';
-import {discover,invitation,encodeReading,decodeReading,sensitivity,type Reaction,type Reading,type Credit} from './literary';
-import {byId,draw,type Learning} from './symbolWheel';
+import {discover,invitation,encodeReading,decodeReading,sensitivity,literaryDraw,type Reaction,type Reading,type Credit} from './literary';
+import {byId,type Learning} from './symbolWheel';
 import './sensitive.css';
 import './composer.css';
 import './wheel.css';
 type Result=Reading;
 type LiteraryPlant=Plant&{credit?:Credit;symbols?:string[]};
-function Attribution({credit}:{credit?:Credit}){return credit?<div className="literary-credit"><strong>{credit.author} ({credit.dates})</strong><p><i>{credit.title}</i> · {credit.collection} ({credit.year})</p><details><summary>Découvrir le poète</summary><p>{credit.bio}</p></details><a href={credit.url} target="_blank" rel="noopener noreferrer">Lire le poème intégral sur Wikisource</a><small>Texte du domaine public</small></div>:null}
-const ENGINE_VERSION=6;
+function Attribution({credit}:{credit?:Credit}){return credit?<div className="literary-credit"><strong>{credit.author} ({credit.dates})</strong><p><i>{credit.title}</i> · {credit.collection} ({credit.year})</p><details><summary>Découvrir le poète</summary><p>{credit.bio}</p></details><a href={credit.url} target="_blank" rel="noopener noreferrer">Lire le poème intégral sur Wikisource</a><small>Œuvre originale du domaine public{credit.license&&<> · Transcription <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></>}{credit.revision&&<> · <a href={'https://fr.wikisource.org/w/index.php?oldid='+credit.revision} target="_blank" rel="noopener noreferrer">Version source et historique</a></>}</small></div>:null}
+const ENGINE_VERSION=7;
 type WheelState={engine?:number;circle:string[];chosen:string[];result:Result|null;learning:Learning;compost:number;reactions?:Reaction[]};
 type AppState=State&{wheel:WheelState};
 const distinct=(a:string[])=>[...new Set(a)];
 function initial():AppState{
  const g=load() as AppState,w=g.wheel;
  if(w&&Array.isArray(w.circle)&&w.circle.length===12&&new Set(w.circle).size===12&&w.circle.every(id=>!!byId(id))&&Array.isArray(w.chosen)&&w.chosen.length<=3&&w.chosen.every(id=>w.circle.includes(id))&&w.learning){
- return w.engine===ENGINE_VERSION?g:{...g,wheel:{...w,engine:ENGINE_VERSION,result:null}};
+ return w.engine===ENGINE_VERSION?g:{...g,wheel:{...w,engine:ENGINE_VERSION,circle:literaryDraw([],g.seen),chosen:[],result:null}};
  }
- return {...g,wheel:{engine:ENGINE_VERSION,circle:draw(),chosen:[],result:null,learning:{},compost:0}};
+ return {...g,wheel:{engine:ENGINE_VERSION,circle:literaryDraw([],g.seen),chosen:[],result:null,learning:{},compost:0}};
 }
 export default function WheelApp(){
  const [s,S]=useState(initial),[tab,T]=useState<'wheel'|'garden'>('wheel'),[detail,D]=useState<string|null>(null),[notice,N]=useState(''),[share,L]=useState(''),[busy,B]=useState(false);
@@ -30,8 +30,8 @@ export default function WheelApp(){
  async function reveal(){if(busy||!w.chosen.length||w.result)return;B(true);N('');const selected=w.chosen.join('|');try{const result=await discover(w.chosen,s.seen,[],reactions);S(g=>g.wheel.chosen.join('|')!==selected?g:{...g,wheel:{...g.wheel,result}})}catch{N('La rencontre n’a pas pu se faire. Réessaie.')}finally{B(false)}}
  function finish(keep:boolean){S(g=>{const a=g.wheel;if(!a.result)return g;const learning={...a.learning};for(const id of a.chosen){const l=learning[id]||{kept:0,composted:0};learning[id]={kept:l.kept+(keep?1:0),composted:l.composted+(keep?0:1)}}
  const text=a.result.text,duplicate=g.plants.some(p=>normalize(p.poem)===normalize(text));const p={...makePlant([fresh('free',text)]),poem:text,symbols:[...a.chosen],credit:a.result.credit};
- return {...g,plants:keep&&!duplicate?[p,...g.plants]:g.plants,seen:distinct([...g.seen,text]),wheel:{engine:ENGINE_VERSION,circle:draw(a.circle,learning),chosen:[],result:null,learning,reactions:a.result.credit?[...(a.reactions||[]),{url:a.result.credit.url,liked:keep,date:new Date().toISOString()}]:a.reactions||[],compost:a.compost+(keep?0:1)}}});N(keep?'Ces mots rejoignent ton jardin.':'Une autre rencontre t’attend.')}
- function renew(){if(busy)return;S(g=>({...g,wheel:{...g.wheel,circle:draw(g.wheel.circle,g.wheel.learning),chosen:[],result:null}}));N('')}
+ return {...g,plants:keep&&!duplicate?[p,...g.plants]:g.plants,seen:distinct([...g.seen,text]),wheel:{engine:ENGINE_VERSION,circle:literaryDraw(a.circle,[...g.seen,text]),chosen:[],result:null,learning,reactions:a.result.credit?[...(a.reactions||[]),{url:a.result.credit.url,text,liked:keep,date:new Date().toISOString()}]:a.reactions||[],compost:a.compost+(keep?0:1)}}});N(keep?'Ces mots rejoignent ton jardin.':'Une autre rencontre t’attend.')}
+ function renew(){if(busy)return;S(g=>({...g,wheel:{...g.wheel,circle:literaryDraw(g.wheel.circle,g.seen),chosen:[],result:null}}));N('')}
  async function offer(p:LiteraryPlant){const url=location.origin+location.pathname+'#lecture='+encodeReading({text:p.poem,question:invitation(),credit:p.credit});L(url);try{if(navigator.share){await navigator.share({title:'Un Poezaï pour toi',text:p.poem+(p.credit?'\n— '+p.credit.author+', '+p.credit.title+'\n'+p.credit.url:''),url});N('Graine partagée.')}else if(navigator.clipboard){await navigator.clipboard.writeText(url);N('Lien copié.')}}catch{N('Tu peux copier le lien affiché.')}}
  const art=(n:number,growth:number,still=false,bloom=false)=><MineralArt seed={n} hue={n%360} form={Math.floor(n/360)%8} growth={growth} still={still} bloom={bloom}/>;
  return <main className="sg pc wheel-app"><header className="pc-head"><button className="sg-logo" onClick={()=>{T('wheel');L('')}}>Poezaï <i>•°</i></button><button className="pc-nav" onClick={()=>{T(tab==='wheel'?'garden':'wheel');L('');N('')}}>{tab==='wheel'?'Mon jardin · '+s.plants.length:'La ronde'}</button></header>
