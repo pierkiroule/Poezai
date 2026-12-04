@@ -1,5 +1,5 @@
 import {normalize} from './composer';
-import {semanticBook} from './semanticPoetry';
+import {generateNarrative} from './narrativePoetry';
 export type SymbolSeed={id:string;emoji:string;name:string;noun:string;action:string;image:string;theme:string;question:string};
 const raw=[
 ['🌙','lune','La lune','veille sur','la clarté de la nuit','mystère','laisser mûrir dans le silence'],
@@ -133,6 +133,6 @@ export function draw(previous:string[]=[],learning:Learning={}):string[]{
 export function generate(ids:string[],seen:string[],questions:string[]){
  const chosen=ids.map(byId).filter((s):s is SymbolSeed=>!!s);
  if(chosen.length!==3||new Set(ids).size!==3)return null;
- const result=semanticBook(chosen,new Set(seen.map(normalize)),new Set(questions.map(normalize)),normalize);
+ const result=generateNarrative(chosen,new Set(seen.map(normalize)),new Set(questions.map(normalize)),normalize);
  return result?{text:result.text,question:result.question}:null;
 }
