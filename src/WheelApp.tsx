@@ -17,10 +17,7 @@ const distinct=(a:string[])=>[...new Set(a)];
 function initial():AppState{
  const g=load() as AppState,w=g.wheel;
  if(w&&Array.isArray(w.circle)&&w.circle.length===12&&new Set(w.circle).size===12&&w.circle.every(id=>!!byId(id))&&Array.isArray(w.chosen)&&w.chosen.length<=3&&w.chosen.every(id=>w.circle.includes(id))&&w.learning){
- if(w.engine===ENGINE_VERSION)return g;
- return {...g,wheel:{...w,engine:ENGINE_VERSION,result:null}};
- }
- return {...g,wheel:{...w,engine:ENGINE_VERSION,result:w.chosen.length===0?w.result:null,chosen:w.chosen.length===3?[]:w.chosen}};
+ return w.engine===ENGINE_VERSION?g:{...g,wheel:{...w,engine:ENGINE_VERSION,result:null}};
  }
  return {...g,wheel:{engine:ENGINE_VERSION,circle:draw(),chosen:[],result:null,learning:{},compost:0}};
 }
