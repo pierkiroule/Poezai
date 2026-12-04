@@ -64,9 +64,8 @@ export function sensitivity(reactions:Reaction[]){
 export async function discover(ids:string[],seen:string[],_previous:string[],reactions:Reaction[]=[]):Promise<Reading>{
  const used=new Set(seen.map(norm));const matches=indexed.map(x=>({...x,coverage:ids.filter(id=>x.ids.includes(id)).length})).filter(x=>x.coverage>0);
  if(!matches.length)throw Error('Aucun fragment associé');
- const novel=matches.filter(x=>!used.has(norm(x.w.excerpt)));
- const pool=novel.length?novel:matches;
- const max=Math.max(...pool.map(x=>x.coverage));const relevant=pool.filter(x=>x.coverage===max);
+ const max=Math.max(...matches.map(x=>x.coverage));const best=matches.filter(x=>x.coverage===max);
+ const novel=best.filter(x=>!used.has(norm(x.w.excerpt)));const relevant=novel.length?novel:best;
  const prefs=sensitivity(reactions);const explore=Math.random()<.3;
  const ranked=relevant.map(({w})=>({w,score:Math.random()*2+(explore?0:(prefs.authors.find(a=>a.name===w.author)?.yes||0)*.05)-(reactions.slice(-5).some(r=>r.text===w.excerpt)?4:0)})).sort((a,b)=>b.score-a.score);
  const {tags,excerpt,symbols,id,...credit}=ranked[0].w;
