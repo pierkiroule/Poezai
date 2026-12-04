@@ -46,13 +46,13 @@ def pages(prefix):
   args.update(data['continue'])
 def extract(html):
  soup=BeautifulSoup(html,'html.parser')
- for block in soup.select('.poem'):
+ for block in soup.select('.poem, .poem-container, .poetry, .verse'):
   if block.find_parent(class_='poem'):continue
   for x in block.select('sup,.reference,.pagenum,.ws-pagenum,.mw-editsection,.noprint,.mw-cite-backlink'):x.decompose()
-  paragraphs=block.find_all('p',recursive=False) or [block]
+  paragraphs=block.find_all('p') or [block]
   for para in paragraphs:
    for br in para.find_all('br'):br.replace_with('\n')
-   raw=para.get_text()
+   raw=para.get_text(separator='')
    for stanza in re.split(r'\n\s*\n',raw):
     lines=[' '.join(l.split()) for l in stanza.splitlines() if l.strip()]
     # Do not silently drop interior lines, or split a verse.
@@ -73,7 +73,10 @@ def main():
    if len(result)>=target:break
    data=api(action='parse',page=title,prop='text|revid|displaytitle',disableeditsection=1).get('parse',{})
    html=data.get('text','');rev=data.get('revid')
-   if not html or not rev:continue
+   if isinstance(html,dict):html=html.get('*','')
+   if not rev:rev=api(action='query',titles=title,prop='revisions',rvprop='ids').get('query',{}).get('pages',[{}])[0].get('revisions',[{}])[0].get('revid')
+   if not html or not rev:
+    print('Missing HTML or revision:',title,flush=True);continue
    url='https://fr.wikisource.org/wiki/'+urllib.parse.quote(title.replace(' ','_'),safe='/')
    label=title.rsplit('/',1)[-1]
    for excerpt in extract(html):
