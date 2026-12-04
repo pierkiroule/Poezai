@@ -8,7 +8,7 @@ import './sensitive.css';
 import './composer.css';
 import './wheel.css';
 type Result={text:string;question:string};
-const ENGINE_VERSION=3;
+const ENGINE_VERSION=4;
 type WheelState={engine?:number;circle:string[];chosen:string[];result:Result|null;learning:Learning;compost:number};
 type AppState=State&{wheel:WheelState};
 const distinct=(a:string[])=>[...new Set(a)];
