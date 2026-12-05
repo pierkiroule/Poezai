@@ -1,3 +1,4 @@
+import {motifs,morphology,hash} from './morphology';
 import {haikuIdeas} from './haiku';
 import {subjects,suggestions,type Regard,type Notebook} from './regard';
 import {tokens} from './genesis';
@@ -35,9 +36,15 @@ export function compose(r:Regard,book:Notebook,seen:string[],round:number):PoemI
  const pool:{text:string;op:number;score:number;kind:number}[]=[];
  const add=(text:string,op:number,score:number,kind:number)=>{const lines=text.split('\n').map(clean).filter(Boolean);if(lines.length!==3||lines.some(l=>l.length>65)||new Set(lines.map(signature)).size!==3)return;text=lines.join('\n');if(excluded.has(signature(text))||pool.some(p=>signature(p.text)===signature(text)))return;pool.push({text,op,score,kind})};
  const f=frames[r.subject];
+ const morph=morphology(r.subject,r.visualSeed||r.id);
+ const groups=motifs[r.subject]||[];
  // Preserve whole grammatical metaphors; use their paired short realizations where appropriate.
  const metaphors=suggestions(r,book.mind,[]);const anchor=tokens(r.seed);
  const affinity=(s:string)=>Math.max(-.6,Math.min(.6,anchor.reduce((n,a)=>n+tokens(s).reduce((v,b)=>v+(book.mind.edges[[a,b].sort().join('|')]||0)*.025,0),0)));
+ for(const [index,group] of groups.entries())for(const [i,text] of group.poems.entries()){
+ const jitter=(hash(text+':'+(r.visualSeed||r.id)+':'+round)%100)/100;
+ add(text,index%8,12+affinity(text)+jitter*.35+(group.relation===morph.relation ? .65 : 0),index);
+ }
  for(const h of haikuIdeas(r.subject,r.images.map(i=>i.text),seen))add(h.text,h.op,9.7+affinity(h.text),0);
  if(f){for(let i=0;i<f.bridges.length;i++){const [full,short]=f.bridges[i];for(let j=0;j<f.anchors.length;j++){for(let k=0;k<f.cuts.length;k++){const a=f.anchors[j],c=f.cuts[k];const b=short;const score=8.5+affinity(full)+.35*(metaphors.some(m=>signature(m.text)===signature(full))?1:0)-overlap(a,b)*1.5-overlap(b,c)*1.3-overlap(a,c)*.8+((i*13+j*7+k*3+round*11)%19)/50;
  add(a+'\n'+b+'\n'+c,i%8,score,1);
@@ -50,7 +57,7 @@ export function compose(r:Regard,book:Notebook,seen:string[],round:number):PoemI
  // that already occur in the local notebook. Never expose a private poem from another subject.
  const personal=book.items.filter(x=>x.subject===r.subject&&signature(x.seed)===signature(r.seed)).flatMap(x=>x.images.filter(i=>i.own&&i.text.split('\n').filter(Boolean).length===3));
  if(f)for(const p of personal.slice(-12)){const l=p.text.split('\n').map(clean).filter(Boolean);if(l.length===3&&l[1].length<=65&&tokens(l[1]).some(t=>anchor.includes(t)||f.bridges.some(b=>tokens(b[0]).includes(t)))){for(const a of f.anchors.slice(0,2))for(const c of f.cuts.slice(0,2))add(a+'\n'+l[1]+'\n'+c,0,8+affinity(p.text),1)}}
- const result:PoemIdea[]=[];for(const kind of [0,1,2]){const eligible=pool.filter(x=>x.kind===kind&&!result.some(y=>signature(y.text)===signature(x.text))).sort((a,b)=>(b.score-result.reduce((n,p)=>n+overlap(p.text,b.text)*2,0))-(a.score-result.reduce((n,p)=>n+overlap(p.text,a.text)*2,0)));if(eligible[0])result.push(eligible[0])}
+ const result:PoemIdea[]=[];for(const kind of [morph.index,...[0,1,2].filter(i=>i!==morph.index)]){const eligible=pool.filter(x=>x.kind===kind&&!result.some(y=>signature(y.text)===signature(x.text))).sort((a,b)=>(b.score-result.reduce((n,p)=>n+overlap(p.text,b.text)*2,0))-(a.score-result.reduce((n,p)=>n+overlap(p.text,a.text)*2,0)));if(eligible[0])result.push(eligible[0])}
  for(const p of pool.sort((a,b)=>b.score-a.score)){if(result.length>=3)break;if(!result.some(x=>x.text===p.text))result.push(p)}
  return result;
 }
