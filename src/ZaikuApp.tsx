@@ -1,46 +1,49 @@
 import React,{useState,useEffect,useMemo} from 'react';
-import type {Seed} from './ZaikuTree';
-const Tree=React.lazy(()=>import('./ZaikuTree'));
-function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
-class TreeBoundary extends React.Component<React.PropsWithChildren,{error:string}>{
- state={error:''};
- static getDerivedStateFromError(e:unknown){return {error:e instanceof Error?e.message:String(e)}}
- render(){return this.state.error?<div role="alert" style={{padding:24,textAlign:'center'}}><p>Le moteur 3D n'a pas démarré.</p><small>{this.state.error}</small><p>Les haïkus restent accessibles.</p><button onClick={()=>this.setState({error:''})}>Réessayer</button></div>:this.props.children}
-}
+import {poems,authorInfo,type Poem} from './zaikuCorpus';
+import {loadMemory,newMemory,learn,harvest,review,mastery,exercise,correct,shuffle,type Memory} from './zaikuMemory';
 import './zaiku.css';
-const KEY='bonzaiku-v1';
-const initial:Seed[]=[];
-const sample:Seed[]=[
-{id:'demo-1',text:'Sur le vieux bassin\nune feuille tourne encore\nle vent est parti',author:'Le BonZaïku · texte original'},
-{id:'demo-2',text:'Au bord du sentier\nune goutte de lumière\ndans le creux d’une feuille',author:'Le BonZaïku · texte original'},
-{id:'demo-3',text:'La nuit s’éclaircit\nun oiseau dans le silence\nremue le matin',author:'Le BonZaïku · texte original'},
-{id:'demo-4',text:'Sous le ciel de pluie\nla mousse garde en secret\nun morceau d’été',author:'Le BonZaïku · texte original'},
-{id:'demo-5',text:'Un souffle d’hiver\ndans les branches immobiles\nle ciel se repose',author:'Le BonZaïku · texte original'},
-{id:'demo-6',text:'Dans l’herbe du soir\nle dernier rayon se pose\nsur un brin de vent',author:'Le BonZaïku · texte original'},
-{id:'demo-7',text:'Au matin sans bruit\nla lumière ouvre les yeux\nsur le vieux chemin',author:'Le BonZaïku · texte original'},
-{id:'demo-8',text:'Une fleur tombée\nau milieu de l’eau tranquille\nle ciel se déplace',author:'Le BonZaïku · texte original'},
-{id:'demo-9',text:'Sous la lune pâle\nles pierres gardent la chaleur\ndu soleil absent',author:'Le BonZaïku · texte original'}
-];
-function load():Seed[]{try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(s)?s.filter(x=>typeof x.id==='string'&&typeof x.text==='string'&&typeof x.author==='string'):initial}catch{return initial}}
-function draw(seeds:Seed[]){const available=sample.filter(s=>!seeds.some(x=>x.id===s.id));return [...available].sort(()=>Math.random()-.5).slice(0,3)}
+const Tree=React.lazy(()=>import('./ZaikuTree'));
+class TreeBoundary extends React.Component<React.PropsWithChildren,{error:string}>{
+ state={error:''};static getDerivedStateFromError(e:unknown){return {error:String(e)}}
+ render(){return this.state.error?<p role="alert">La 3D est indisponible. Tes haïkus restent accessibles.</p>:this.props.children}
+}
+type Mode='home'|'discover'|'write'|'memory'|'practice'|'harvest';
+function Credit({p}:{p:Poem}){return <small>{p.author}{p.original&&<> · Traduction française libre du BonZaïku<br/>{authorInfo[p.author]}<br/><span lang="ja">{p.original}</span><br/><a href={p.source} target="_blank" rel="noreferrer">Rechercher l’original japonais</a></>}</small>}
+function Practice({p,onSuccess,onClose}:{p:Memory;onSuccess:(ok:boolean)=>void;onClose:()=>void}){
+ const stage=p.harvested?3:p.stage;const [game]=useState(()=>exercise(p,stage));const [answer,A]=useState(''),[order,O]=useState<number[]>([]),[feedback,F]=useState<'none'|'wrong'|'right'|'reveal'>('none'),[ready,R]=useState(p.harvested||stage>0);
+ const target=stage===1?game.missing:stage===2?game.lines.join(' '):p.text;
+ function verify(){const input=stage===2?order.map(i=>game.lines[i]).join(' '):answer;if(!correct(input,target)){F('wrong');return}F('right')}
+ function reveal(){F('reveal')}
+ return <><h2>{p.harvested?'Entretenir la mémoire':['Rencontrer les mots','Le pétale manquant','Le vent des vers','La floraison intérieure'][stage]}</h2><p>{p.author} · {p.harvested?'Révision': 'Étape '+(stage+1)+' / 4'}</p>
+ {!ready?<><article className="zaiku-verse"><span>{p.text}</span></article><p>Lis doucement le haïku, puis ferme les yeux et laisse-le résonner.</p><button className="zaiku-primary" onClick={()=>R(true)}>Je suis prêt</button></>:<>
+ {feedback==='reveal'||feedback==='right'?<article className="zaiku-verse"><span>{p.text}</span><Credit p={p}/></article>:stage===1?<article className="zaiku-verse"><span>{game.masked}</span></article>:stage===2?<><p>Retouche les trois vers dans leur ordre d’origine.</p><div className="zaiku-order">{order.map((id,i)=><button key={id} onClick={()=>O(a=>a.filter(x=>x!==id))}>{i+1}. {game.lines[id]}</button>)}</div>{game.ordered.filter(x=>!order.includes(x.id)).map(x=><button className="zaiku-choice" key={x.id} onClick={()=>O(a=>[...a,x.id])}>{x.text}</button>)}</>:<p>{stage===0?'Écris le haïku que tu viens de lire.':'Restitue les trois vers de mémoire, sans indice.'}</p>}
+ {feedback!=='right'&&feedback!=='reveal'&&<>{stage!==2&&<textarea className="zaiku-answer" rows={stage===1?2:4} value={answer} onChange={e=>A(e.target.value)} placeholder={stage===1?'Le mot manquant…':'Ton haïku de mémoire…'}/>}<button className="zaiku-primary" disabled={stage===2?order.length!==game.lines.length:!answer.trim()} onClick={verify}>Vérifier</button>{feedback==='wrong'&&<p role="status">Pas encore tout à fait. Réessaie, ou retrouve le texte.</p>}<button className="zaiku-quiet" onClick={reveal}>Revoir le haïku</button></>}
+ {feedback==='right'&&<><p className="zaiku-success">Le haïku refleurit en toi.</p><button className="zaiku-primary" onClick={()=>onSuccess(true)}>{stage===3&&!p.harvested?'Récolter ma fleur':'Continuer'}</button></>}
+ {feedback==='reveal'&&<button className="zaiku-primary" onClick={()=>onSuccess(false)}>Continuer à cultiver</button>}
+ </>}<button className="zaiku-quiet" onClick={onClose}>Revenir à l’arbre</button></>
+}
 export default function ZaikuApp(){
- const [seeds,S]=useState(load),[pulse,P]=useState(0),[mode,M]=useState<'tree'|'water'|'write'|'read'|'prune'>('tree'),[choices,C]=useState<Seed[]>([]),[lines,L]=useState(['','','']),[selected,D]=useState<string|null>(null),[notice,N]=useState('');
- const current=seeds.find(x=>x.id===selected);
- useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(seeds))}catch{N('Stockage local indisponible.')}},[seeds]);
- const treeSeeds=useMemo(()=>seeds,[seeds]);
- function water(){C(draw(seeds));P(v=>v+1);M('water');N('')}
- function plant(s:Seed){S(a=>a.some(x=>x.id===s.id)?a.map(x=>x.id===s.id?s:x):[...a,s]);P(v=>v+1);M('tree');N('Une nouvelle floraison rejoint ton BonZaïku.')}
- function write(s?:Seed){D(s?.id||null);L(s?s.text.split('\n').slice(0,3):['','','']);M('write');N('')}
- function save(){const text=lines.map(x=>x.trim()).join('\n');if(lines.length!==3||lines.some(x=>!x.trim()))return;plant({id:current?.own?current.id:'own-'+Date.now()+'-'+hash(text),text,author:'Mon haïku',own:true})}
- async function share(s:Seed){const text=s.text+'\n— '+s.author+(s.source?'\n'+s.source:'');try{if(navigator.share)await navigator.share({title:'Une fleur de mon BonZaïku',text});else{await navigator.clipboard.writeText(text);N('Haïku copié.')}}catch{N('Partage non effectué.')} }
- function open(id:string){D(id);M('read');P(v=>v+1)}
- return <main className="zaiku"><header><div><h1>Le Bon<span>Zaïku</span> <i>•°</i></h1><p>Prends soin du BonZaïku qui résonne pour toi.</p></div><button className="zaiku-count" onClick={()=>{D(null);M('read')}} aria-label="Voir les haïkus">{seeds.length} <small>haïkus</small></button></header>
- <section className="zaiku-stage"><TreeBoundary><React.Suspense fallback={<p>Éveil du BonZaïku…</p>}><Tree seeds={treeSeeds} pulse={pulse} onRead={open}/></React.Suspense></TreeBoundary><div className="zaiku-instruction">Glisse pour tourner · pince pour zoomer</div></section>
- <nav className="zaiku-nav"><button onClick={water}><span>♧</span>Arroser</button><button onClick={()=>write()}><span>✎</span>Semer</button><button onClick={()=>{D(null);M('prune')}}><span>✂</span>Tailler</button><button onClick={()=>{D(null);M('read')}}><span>◎</span>Contempler</button></nav>
- {mode!=='tree'&&<div className="zaiku-overlay" onClick={()=>M('tree')}><section className="zaiku-panel" onClick={e=>e.stopPropagation()}><button className="zaiku-close" aria-label="Fermer" onClick={()=>M('tree')}>×</button>
- {mode==='water'&&<><h2>Arroser</h2><p>Quel haïku résonne pour toi ?</p>{choices.map(s=><button className="zaiku-verse" key={s.id} onClick={()=>plant(s)}><span>{s.text}</span><small>{s.author}</small></button>)}{!choices.length&&<p>Tu as rencontré toutes les graines de cette première bibliothèque. Sème maintenant tes propres mots.</p>}<button className="zaiku-quiet" onClick={()=>M('tree')}>Aucun pour le moment</button></>}
- {mode==='write'&&<><h2>Semer un haïku</h2><p>Un instant. Trois lignes. Tes mots.</p><div className="zaiku-writing">{[0,1,2].map(i=><input key={i} maxLength={160} value={lines[i]||''} placeholder={['Premier vers…','Deuxième vers…','Troisième vers…'][i]} onChange={e=>L(a=>a.map((v,j)=>j===i?e.target.value:v))}/>)}</div><button className="zaiku-primary" disabled={lines.length!==3||lines.some(x=>!x.trim())} onClick={save}>Faire fleurir</button></>}
- {(mode==='read'||mode==='prune')&&<><h2>{mode==='prune'?'Tailler':'Contempler'}</h2><p>{mode==='prune'?'Retire un haïku qui ne résonne plus.':'Les haïkus qui habitent ton arbre.'}</p>{!seeds.length&&<p>Ton BonZaïku attend sa première rencontre.</p>}{(current&&mode==='read'?[current]:seeds).map(s=><article key={s.id} className="zaiku-verse"><span>{s.text}</span><small>{s.author}</small>{s.source&&<a href={s.source} target="_blank" rel="noreferrer">Source</a>}<div className="zaiku-actions">{mode==='prune'?<button onClick={()=>{if(confirm('Retirer ce haïku de ton arbre ?')){S(a=>a.filter(x=>x.id!==s.id));P(v=>v+1);N('Une branche a été taillée.')}}}>Retirer</button>:<><button onClick={()=>share(s)}>Offrir</button>{s.own&&<button onClick={()=>write(s)}>Modifier</button>}</>}</div></article>)}{current&&mode==='read'&&<button className="zaiku-quiet" onClick={()=>D(null)}>Tous mes haïkus</button>}</>}
- </section></div>}
- <footer role="status">{notice||'Un arbre de mots, au rythme de tes résonances.'}</footer></main>
+ const [items,S]=useState(loadMemory),[mode,M]=useState<Mode>('home'),[pulse,P]=useState(0),[selected,D]=useState(''),[query,Q]=useState(''),[author,U]=useState(''),[lines,L]=useState(['','','']),[notice,N]=useState(''),[now,T]=useState(Date.now()),[random,Z]=useState<string[]>([]),[round,K]=useState(0);
+ useEffect(()=>{try{localStorage.setItem('bonzaiku-memory-v2',JSON.stringify(items))}catch{N('Stockage local indisponible.')}},[items]);
+ useEffect(()=>{const t=setInterval(()=>T(Date.now()),60000);return()=>clearInterval(t)},[]);
+ const current=items.find(p=>p.id===selected),growing=items.filter(p=>!p.harvested),picked=items.filter(p=>p.harvested),due=picked.filter(p=>p.due<=now).sort((a,b)=>a.due-b.due),score=items.length?Math.round(items.reduce((a,p)=>a+mastery(p,now),0)/items.length):0;
+ const available=useMemo(()=>poems.filter(p=>!items.some(x=>x.id===p.id)&&(!author||p.author===author)&&(!query||[p.text,p.tags,p.author].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')))&&(!random.length||random.includes(p.id))),[items,author,query,random]);
+ function adopt(p:Poem){if(!items.some(x=>x.id===p.id))S(a=>[...a,newMemory(p)]);P(v=>v+1);N('Une nouvelle branche porte ton haïku.');D(p.id);M('home')}
+ function start(p:Memory){D(p.id);K(v=>v+1);M('practice');P(v=>v+1)}
+ function cultivate(){const p=due[0]||growing[0];if(p)start(p);else{M('discover');N('Choisis un haïku qui te parle.')}}
+ function finish(ok:boolean){if(!current)return;const p=current;if(p.harvested){S(a=>a.map(x=>x.id===p.id?review(x,ok):x));N(ok?'Mémoire entretenue. La prochaine révision s’éloigne.':'Nous retrouverons ce haïku demain.');M('home')}else if(ok&&p.stage===3){S(a=>a.map(x=>x.id===p.id?harvest(x):x));M('harvest');N('Un haïku de plus dans ta mémoire.')}else{if(ok)S(a=>a.map(x=>x.id===p.id?learn(x):x));M('home');N(ok?'Ta fleur grandit.':'Prends le temps de relire.')}P(v=>v+1);T(Date.now())}
+ function save(){const text=lines.map(x=>x.trim()).join('\n');if(lines.some(x=>!x.trim()))return;adopt({id:'own-'+Date.now(),text,author:'Mon haïku',own:true});L(['','',''])}
+ async function share(p:Memory){const text=p.text+'\n— '+p.author+'\nAppris par cœur avec Le BonZaïku •°';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);N('Haïku copié.')}}catch{N('Partage non effectué.')}} 
+ function discover(){Q('');U('');Z([]);M('discover')}
+ return <main className="zaiku"><header><div><h1>Le Bon<span>Zaïku</span> <i>•°</i></h1><p>Cultive ta mémoire poétique.</p></div><button className="zaiku-count" onClick={()=>M('memory')}>{score}%<small>ancrage</small></button></header>
+ <section className="zaiku-stage"><TreeBoundary><React.Suspense fallback={<p>Éveil du BonZaïku…</p>}><Tree seeds={items} pulse={pulse} onRead={id=>{const p=items.find(x=>x.id===id);if(p)start(p)}}/></React.Suspense></TreeBoundary><div className="zaiku-instruction">Glisse pour tourner · pince pour zoomer</div></section>
+ <div className="zaiku-stats"><button onClick={()=>M('memory')}><strong>{growing.length}</strong><small>À cultiver</small></button><button onClick={()=>M('memory')}><strong>{picked.length}</strong><small>Récoltés</small></button><button onClick={cultivate}><strong>{due.length}</strong><small>À réviser</small></button></div>
+ <nav className="zaiku-nav zaiku-three"><button onClick={discover}><span>⌕</span>Rencontrer</button><button onClick={cultivate}><span>♧</span>Cultiver</button><button onClick={()=>M('memory')}><span>◎</span>Ma mémoire</button></nav>
+ {mode!=='home'&&<div className="zaiku-overlay" onClick={()=>M('home')}><section className="zaiku-panel" onClick={e=>e.stopPropagation()}><button className="zaiku-close" aria-label="Fermer" onClick={()=>M('home')}>×</button>
+ {mode==='discover'&&<><h2>Rencontrer</h2><p>Trouve le haïku qui résonne en toi aujourd’hui.</p><input className="zaiku-search" value={query} onChange={e=>{Q(e.target.value);Z([])}} placeholder="Un mot, une saison, une émotion…"/><div className="zaiku-filters"><button onClick={()=>{U('');Z([]);Q('')}}>Tous</button>{Object.keys(authorInfo).map(a=><button key={a} aria-pressed={a===author} onClick={()=>{U(a===author?'':a);Z([])}}>{a}</button>)}</div><div className="zaiku-actions"><button onClick={()=>{Q('');U('');Z(shuffle(poems.filter(p=>!items.some(x=>x.id===p.id))).slice(0,3).map(p=>p.id))}}>Surprends-moi</button><button onClick={()=>{L(['','','']);M('write')}}>Écrire le mien</button></div>{available.map(p=><article className="zaiku-verse" key={p.id}><span>{p.text}</span><Credit p={p}/><button className="zaiku-primary" onClick={()=>adopt(p)}>Ce haïku me parle</button></article>)}{!available.length&&<p>Aucun autre haïku dans cette sélection.</p>}</>}
+ {mode==='write'&&<><h2>Écrire</h2><p>Un instant. Trois lignes. Tes mots.</p><div className="zaiku-writing">{lines.map((l,i)=><input key={i} value={l} maxLength={160} placeholder={'Vers '+(i+1)} onChange={e=>L(a=>a.map((x,j)=>j===i?e.target.value:x))}/>)}</div><button className="zaiku-primary" disabled={lines.some(x=>!x.trim())} onClick={save}>Adopter mon haïku</button></>}
+ {mode==='memory'&&<><h2>Ma mémoire poétique</h2><p>{picked.length} haïkus appris par cœur · {due.length} à réviser</p><p>Ancrage ludique estimé : {score}% · selon les exercices et les révisions.</p>{!items.length&&<button className="zaiku-primary" onClick={discover}>Rencontrer mon premier haïku</button>}{[...due,...growing,...picked.filter(p=>p.due>now)].map(p=><article key={p.id} className="zaiku-verse"><span>{p.text}</span><Credit p={p}/><div className="zaiku-progress"><i style={{width:mastery(p,now)+'%'}}/></div><small>{p.harvested?(p.due<=now?'À réviser aujourd’hui':'Prochaine révision : '+new Date(p.due).toLocaleDateString('fr-FR')):'Fleur en croissance · '+p.stage+'/3'}</small><div className="zaiku-actions"><button onClick={()=>start(p)}>{p.harvested?'Réviser':'Cultiver'}</button><button onClick={()=>{if(confirm('Retirer ce haïku de ton BonZaïku ?'))S(a=>a.filter(x=>x.id!==p.id))}}>Retirer</button>{p.harvested&&<button onClick={()=>share(p)}>Offrir</button>}</div></article>)}</>}
+ {mode==='practice'&&current&&<Practice key={current.id+'-'+round} p={current} onSuccess={finish} onClose={()=>M('home')}/>}
+ {mode==='harvest'&&current&&<><div className="zaiku-harvest">✧</div><h2>Ce haïku est désormais en toi.</h2><article className="zaiku-verse"><span>{current.text}</span><Credit p={current}/></article><p>{picked.length} haïku{picked.length>1?'s':''} appris par cœur. Première révision demain.</p><button className="zaiku-primary" onClick={()=>M('home')}>Retrouver mon BonZaïku</button><button className="zaiku-quiet" onClick={()=>share(current)}>Partager ma récolte</button></>}
+ </section></div>}<footer role="status">{notice||'Des mots à emporter avec soi.'}</footer></main>
 }
