@@ -1,6 +1,8 @@
 import {uid,blank,reinforce,tokens,type Mind} from './genesis';
 import {readStore,normalized} from './zaiLife';
 import {grounded} from './sensitivePoetry';
+import catalog from './photoCatalog.json';
+import {illustration} from './photoFallback';
 export type Subject={id:string;title:string;query:string;prompt:string;images:string[];color:string};
 const rows:[string,string,string,string,string,string][]=[
 ['rain','Les gouttes de pluie','raindrops on window glass','Des gouttes de pluie sur une vitre','un alphabet que la gravité invente|des perles qui ont perdu leur collier|une mer qui se tient debout|des étoiles qui auraient fondu|des chemins transparents à la recherche de leur rivière|le brouillon liquide du ciel','#7595a2'],
@@ -23,7 +25,7 @@ const rows:[string,string,string,string,string,string][]=[
 ['water','La lumière dans l’eau','sunlight water ripples reflection','Des jeux de lumière dans l’eau','une danse que l’eau rend visible|un alphabet de lumière sans lettres fixes|des écailles de soleil|un miroir que le mouvement réinvente|une musique dont on voit les notes|une étoffe tissée de reflets','#6b9b9e']
 ];
 export const subjects:Subject[]=rows.map(([id,title,query,prompt,images,color])=>({id,title,query,prompt,images:images.split('|'),color}));
-export type Photo={id:string;url:string;source:string;creator:string;title:string;license:string;licenseUrl:string;kind:'openverse'|'personal'};
+export type Photo={id:string;url:string;source:string;creator:string;title:string;license:string;licenseUrl:string;kind:'openverse'|'personal'|'commons'|'illustration'};
 export type Metaphor={id:string;text:string;own:boolean;author?:string};
 export type Regard={id:string;subject:string;seed:string;photo?:Photo;images:Metaphor[];created:number};
 export type Notebook={items:Regard[];mind:Mind};
@@ -32,14 +34,23 @@ export function readNotebook():Notebook{try{const n=JSON.parse(localStorage.getI
 export function saveNotebook(n:Notebook){localStorage.setItem(KEY,JSON.stringify(n))}
 export function createRegard(s:Subject):Regard{return {id:uid(),subject:s.id,seed:s.prompt,created:Date.now(),images:[]}}
 const https=(x:unknown):string=>typeof x==='string'&&/^https:\/\//i.test(x)?x:'';
+export function fallbackPhoto(s:Subject):Photo{return {id:'illustration:'+s.id,url:illustration(s.id),source:'',creator:'Poezaï',title:s.prompt,license:'Illustration locale',licenseUrl:'',kind:'illustration'}}
+let bundled:Record<string,Photo[]>|null=null;
+const check=(url:string,signal:AbortSignal)=>new Promise<boolean>(resolve=>{if(signal.aborted){resolve(false);return}const image=new Image();let timer:ReturnType<typeof setTimeout>;let done=false;const finish=(ok:boolean)=>{if(done)return;done=true;clearTimeout(timer);signal.removeEventListener('abort',cancel);image.onload=null;image.onerror=null;resolve(ok)};const cancel=()=>finish(false);timer=setTimeout(()=>finish(false),2500);signal.addEventListener('abort',cancel,{once:true});image.onload=()=>finish(image.naturalWidth>100&&image.naturalHeight>100);image.onerror=()=>finish(false);image.src=url});
 export async function getPhoto(s:Subject,signal:AbortSignal,avoid:string[]=[]):Promise<Photo>{
- const q=new URLSearchParams({q:s.query,page_size:'20',license:'cc0,pdm,by',mature:'false',category:'photograph'});
- const response=await fetch('https://api.openverse.org/v1/images/?'+q,{signal,headers:{Accept:'application/json'}});
- if(!response.ok)throw Error('Photothèque momentanément indisponible');
- const body=await response.json();const all=(Array.isArray(body.results)?body.results:[]).filter((x:any)=>https(x.thumbnail)&&https(x.foreign_landing_url)&&['cc0','pdm','by'].includes(x.license)&&!x.mature&&(x.license!=='by'||(typeof x.creator==='string'&&x.creator.trim()&&https(x.license_url))));
- const pool=all.filter((x:any)=>!avoid.includes(x.id));const x=(pool.length?pool:all)[Math.floor(Math.random()*(pool.length||all.length))];
- if(!x)throw Error('Pas de photographie disponible pour ce sujet');
- return {id:String(x.id),url:https(x.thumbnail),source:https(x.foreign_landing_url),creator:x.creator||'Auteur non indiqué',title:x.title||s.title,license:x.license==='by'?'CC BY '+(x.license_version||''):x.license==='cc0'?'CC0':'Domaine public',licenseUrl:https(x.license_url),kind:'openverse'};
+ if(!bundled){try{const response=await fetch('/poezai-photos/catalog.json',{signal});if(response.ok)bundled=await response.json()}catch{}}
+ const local=bundled?.[s.id]||[];
+ for(const p of local.filter(x=>!avoid.includes(x.id)))if(await check(p.url,signal))return p;
+ // Exact file names only; never use loosely related search results.
+ const names=(catalog as Record<string,string[]>)[s.id]||[];
+ const plain=(x:unknown)=>typeof x==='string'?new DOMParser().parseFromString(x,'text/html').body.textContent?.trim()||'':'';
+ try{
+ if(names.length&&!signal.aborted){const q=new URLSearchParams({action:'query',titles:names.map(n=>'File:'+n).join('|'),prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'640',format:'json',formatversion:'2',origin:'*'});
+ const response=await fetch('https://commons.wikimedia.org/w/api.php?'+q,{signal});if(!response.ok)throw Error('HTTP '+response.status);const body=await response.json();const pages=body.query?.pages||[];
+ for(const name of names){const id='commons:'+name;if(avoid.includes(id))continue;const p=pages.find((x:any)=>x.title==='File:'+name.replaceAll('_',' '));const info=p?.imageinfo?.[0],m=info?.extmetadata||{};const license=plain(m.LicenseShortName?.value),creator=plain(m.Artist?.value||m.Credit?.value),licenseUrl=https(m.LicenseUrl?.value);if(!info||!/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl||'')||!/^image\/(jpeg|png|webp)$/.test(info.mime||'')||!(/^(CC BY(?:-SA)? [1-4]\.\d|CC0|Public domain)/i.test(license)))continue;if(/^CC BY/i.test(license)&&(!creator||!licenseUrl))continue;if(await check(info.thumburl,signal))return {id,url:info.thumburl,source:https(info.descriptionurl),creator:creator||'Auteur non indiqué',title:name.replace(/\.[^.]+$/,''),license,licenseUrl,kind:'commons'};}
+ }
+ }catch{}
+ return fallbackPhoto(s);
 }
 export function suggestions(r:Regard,m:Mind,seen:string[]=[]){const subject=subjects.find(s=>s.id===r.subject);const excluded=new Set([...r.images.map(i=>normalized(i.text)),...seen.map(normalized)]);const anchor=tokens(r.seed);const pool=(subject?subject.images.map((text,i)=>({text,op:i%8,quality:12-i*.18})):grounded(r.seed,r.seed));return pool.filter(x=>!excluded.has(normalized(x.text))).map(x=>({...x,rank:x.quality+Math.min(.6,anchor.reduce((n,a)=>n+tokens(x.text).reduce((v,b)=>v+(m.edges[[a,b].sort().join('|')]||0)*.025,0),0))})).sort((a,b)=>b.rank-a.rank).slice(0,3)}
 export function addImage(r:Regard,m:Mind,text:string,own:boolean,op=-1){const t=text.trim().replace(/^c[’']est comme\s*[:….,-]?\s*/i,'').trim().slice(0,300);if(!t||r.images.length>=100||r.images.some(x=>normalized(x.text)===normalized(t)))return null;return {r:{...r,images:[...r.images,{id:uid(),text:t,own}]},mind:reinforce(m,r.seed,{text:t,op,links:[],quality:1},own?1:.35)}}
