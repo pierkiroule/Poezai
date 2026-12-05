@@ -1,5 +1,12 @@
 import React,{useState,useEffect,useMemo} from 'react';
-import Tree,{hash,type Seed} from './ZaikuTree';
+import type {Seed} from './ZaikuTree';
+const Tree=React.lazy(()=>import('./ZaikuTree'));
+function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
+class TreeBoundary extends React.Component<React.PropsWithChildren,{error:string}>{
+ state={error:''};
+ static getDerivedStateFromError(e:unknown){return {error:e instanceof Error?e.message:String(e)}}
+ render(){return this.state.error?<div role="alert" style={{padding:24,textAlign:'center'}}><p>Le moteur 3D n'a pas démarré.</p><small>{this.state.error}</small><p>Les haïkus restent accessibles.</p><button onClick={()=>this.setState({error:''})}>Réessayer</button></div>:this.props.children}
+}
 import './zaiku.css';
 const KEY='bonzaiku-v1';
 const initial:Seed[]=[];
@@ -28,7 +35,7 @@ export default function ZaikuApp(){
  async function share(s:Seed){const text=s.text+'\n— '+s.author+(s.source?'\n'+s.source:'');try{if(navigator.share)await navigator.share({title:'Une fleur de mon BonZaïku',text});else{await navigator.clipboard.writeText(text);N('Haïku copié.')}}catch{N('Partage non effectué.')} }
  function open(id:string){D(id);M('read');P(v=>v+1)}
  return <main className="zaiku"><header><div><h1>Le Bon<span>Zaïku</span> <i>•°</i></h1><p>Prends soin du BonZaïku qui résonne pour toi.</p></div><button className="zaiku-count" onClick={()=>{D(null);M('read')}} aria-label="Voir les haïkus">{seeds.length} <small>haïkus</small></button></header>
- <section className="zaiku-stage"><Tree seeds={treeSeeds} pulse={pulse} onRead={open}/><div className="zaiku-instruction">Glisse pour tourner · pince pour zoomer</div></section>
+ <section className="zaiku-stage"><TreeBoundary><React.Suspense fallback={<p>Éveil du BonZaïku…</p>}><Tree seeds={treeSeeds} pulse={pulse} onRead={open}/></React.Suspense></TreeBoundary><div className="zaiku-instruction">Glisse pour tourner · pince pour zoomer</div></section>
  <nav className="zaiku-nav"><button onClick={water}><span>♧</span>Arroser</button><button onClick={()=>write()}><span>✎</span>Semer</button><button onClick={()=>{D(null);M('prune')}}><span>✂</span>Tailler</button><button onClick={()=>{D(null);M('read')}}><span>◎</span>Contempler</button></nav>
  {mode!=='tree'&&<div className="zaiku-overlay" onClick={()=>M('tree')}><section className="zaiku-panel" onClick={e=>e.stopPropagation()}><button className="zaiku-close" aria-label="Fermer" onClick={()=>M('tree')}>×</button>
  {mode==='water'&&<><h2>Arroser</h2><p>Quel haïku résonne pour toi ?</p>{choices.map(s=><button className="zaiku-verse" key={s.id} onClick={()=>plant(s)}><span>{s.text}</span><small>{s.author}</small></button>)}{!choices.length&&<p>Tu as rencontré toutes les graines de cette première bibliothèque. Sème maintenant tes propres mots.</p>}<button className="zaiku-quiet" onClick={()=>M('tree')}>Aucun pour le moment</button></>}
