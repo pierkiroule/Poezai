@@ -49,4 +49,57 @@ export function draw(theme:string,s:State,held:Grain[],previous:Grain[]=[]):Grai
  pick(g=>g.theme===theme&&g.kind==='image');pick(g=>g.theme===theme);pick(g=>g.theme!==theme&&g.kind==='image');pick(g=>g.kind==='mot'||g.kind==='geste');pick(g=>g.kind==='personnel'||g.kind==='fragment');while(chosen.length<5){const n=chosen.length;pick(()=>true);if(n===chosen.length)break}
  return chosen;
 }
-export function promptFor(b:Bloom,format:string,tone:string){return 'Accompagne-moi dans un processus de création poétique à partir de cette constellation que j’ai personnellement choisie.\n\nThème : '+b.theme+'\n\nMatières poétiques :\n'+b.grains.map(g=>'- '+g.text+(g.source?' ('+g.source+')':'')).join('\n')+'\n\nForme souhaitée : '+format+'\nSensibilité : '+tone+'\n\nCommence par proposer quelques pistes d’écriture et des rapprochements inattendus. Préserve l’ambiguïté des images. Ne déduis rien de ma psychologie. Évite les clichés, les injonctions positives et les conclusions imposées. Aide-moi à développer ma voix personnelle ; ne rédige un texte final que si je le demande.'}
+
+const norm=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const bridges:[string,string,string][]=[
+['étoil|ciel|lune','brume|nuage|voile','Une géographie de l’invisible|Un ciel à demi effacé|La lumière hors de vue'],
+['brume|rive|brouillard','vertige|lisière|précarité','Le vertige horizontal|Une rive qui rêve de l’autre|Un équilibre suspendu à un fil de brume'],
+['étoil|ciel|constellation','vertige|précarité|incert','Une constellation de points d’interrogation|Des astres sans point d’appui'],
+['lisière|seuil|frontière|rive','incert|précarité|mystère','L’hospitalité de l’indéterminé|Un territoire au conditionnel'],
+['bois|écorce|tronc|racine','temps|mémoire|vieill|patine','Une mémoire de sève|Les archives de l’écorce|Une saison inscrite dans le bois'],
+['eau|rivière|marée|vague','temps|attente|mémoire','Une horloge de marées|La mémoire des remous'],
+['pierre|rocher|roc|galet','souffle|vent|silence|voix','La respiration minérale|Un silence à grain de pierre'],
+['oiseau|aile|plume|nid','absence|solitude|manque|distance','Un nid de silence|Le poids d’une plume absente'],
+['fil|tissu|étoffe|corde','lien|distance|absence|fragil','Une couture entre les rives|Les fils d’une présence invisible'],
+['lumière|rayon|soleil|aube','ombre|nuit|silence|fatigue','Une lumière en veille|La pénombre des commencements'],
+['graine|pousse|bourgeon|sève','attente|hiver|neige|temps','Une saison sous la saison|Des calendriers de sève'],
+['peau|corps|main|cicatrice','mémoire|trace|temps|souvenir','Une cartographie tactile|La mémoire sans alphabet'],
+['porte|fenêtre|seuil','liberté|désir|ailleurs|horizon','Un ailleurs à hauteur de poignée|Un horizon dans l’embrasure'],
+['mer|océan|rivage|vague','fragil|précarité|vertige|limite','Une frontière liquide|Le poids d’un horizon'],
+['cage|fil|corde|nœud','liberté|élan|ouverture|délier','La mécanique de l’envol|Un espace entre les mailles'],
+['mousse|lichen|herbe|terre','silence|repos|fatigue|lente','Une lenteur végétale|Les heures de mousse'],
+['lettre|livre|page|cahier','absence|nostalgie|mémoire|souvenir','Une bibliothèque des absences|Des marges habitées'],
+['fissure|fente|fendu|cicatrice','lumière|éclat|fragil|renouveau','La lumière des interstices|Une géométrie des fissures'],
+['étoil|ciel|lune','eau|étang|rivière|mer','Un ciel à la dérive|Une astronomie des rives'],
+['pluie|goutte|rosée','temps|fragil|mémoire|instant','Un instant liquide|Des traces de pluie dans le temps'],
+['fruit|fleur|pétale','temps|attente|vieill|éphémère','Une horloge de pétales|Un parfum sans calendrier'],
+['maison|chambre|refuge|abri','solitude|lien|présence|absence','Une architecture de l’absence|Un seuil pour deux silences'],
+['neige|givre|glace','souvenir|trace|silence|empreinte','Une mémoire blanche|Un alphabet de givre'],
+['chemin|sentier|carte|boussole','incert|inconnu|désir|mystère','Une carte des hésitations|La latitude des questions'],
+['vent|souffle|air','temps|mémoire|absence|trace','Une empreinte sans matière|Les archives du vent'],
+['ombre|reflet|miroir','identité|altérité|lien|différence','Une rencontre de reflets|Le double à la lisière'],
+['argile|terre|sable','main|corps|temps|trace','Un relief de présence|Des formes provisoires'],
+['oiseau|aile|envol','vent|liberté|élan|désir','Une écriture aérienne|La grammaire des courants'],
+['musique|chant|refrain|voix','silence|absence|attente|lien','Une portée de silence|Le rythme des intervalles'],
+['pont|rive|rivage','lien|distance|rencontr|altérité','La mesure entre deux rives|Les distances habitables']
+];
+const matches=(s:string,p:string)=>p.split('|').some(w=>norm(s).includes(norm(w)));
+export function imageDraw(theme:string,s:State,held:Grain[],previous:Grain[]=[]):Grain[]{
+ const excluded=new Set([...held,...previous].map(g=>norm(g.text)));
+ const pool=[...soil.filter(g=>g.kind==='image'),...s.personal,...s.blooms.flatMap(b=>b.grains).filter(g=>g.kind==='image'||g.kind==='personnel')].filter((g,i,a)=>a.findIndex(x=>norm(x.text)===norm(g.text))===i&&!excluded.has(norm(g.text)));
+ const echoes:Grain[]=[];
+ bridges.forEach(([a,b,images],i)=>{
+ const left=held.filter(g=>matches(g.text,a)),right=held.filter(g=>matches(g.text,b));
+ if(!left.length&&!right.length)return;
+ const pair=left.some(l=>right.some(r=>r.id!==l.id));
+ if(!pair&&!(left.length&&matches(theme,b))&&!(right.length&&matches(theme,a)))return;
+ images.split('|').forEach((text,j)=>{if(!excluded.has(norm(text)))echoes.push({id:'echo-'+i+'-'+j,text,theme,kind:'image'})});
+ });
+ const score=(g:Grain)=>Math.random()*1.5+Math.min(1.5,(s.weights[g.id]||0)*.3)-Math.min(3,(s.seen[g.id]||0)*.35);
+ const ranked=(a:Grain[])=>a.map(g=>({g,n:score(g)})).sort((a,b)=>b.n-a.n).map(x=>x.g);
+ const out:Grain[]=[];
+ const add=(a:Grain[],n:number)=>{for(const g of ranked(a)){if(n<=0)break;if(!out.some(x=>norm(x.text)===norm(g.text))){out.push(g);n--}}};
+ add(echoes,2);add(pool.filter(g=>norm(g.theme)===norm(theme)),Math.min(3,5-out.length));
+ add(pool.filter(g=>g.kind==='personnel'||held.some(h=>h.theme===g.theme)),Math.min(1,5-out.length));
+ add(pool,5-out.length);return out;
+}
