@@ -22,3 +22,24 @@
 @keyframes zkappear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-height:700px){.zk-drift-stage{max-width: min(100%,420px)}.zk-reading{min-height:130px}.zk-fragment-text{font-size:clamp(17px,4.7vw,23px)}}
 @media(prefers-reduced-motion:reduce){.zk-halo,.zk-fragment-text{animation:none;transition:none}}
+
+/* Paper lantern and final postcard. */
+.zk-app{background:radial-gradient(ellipse at 50% 48%,#e0e7dc 0,transparent 58%)}
+.zk-kicker{line-height:1.55;letter-spacing:.14em}
+.zk-drift-stage .zk-ring{background:radial-gradient(circle,#fdfbf4 0 42%,#e4eadf 73%,#f8f6ef 100%);box-shadow:0 0 40px #859c831c,inset 0 0 36px #849f8622}
+.zk-halo{opacity:calc(.21 + var(--depth)*.018);color:#527660}
+.zk-reading{background:radial-gradient(ellipse,#fbf9f2 0 35%,#fbf9f2e8 70%,transparent 100%);width:84%}
+.zk-horizon{font-size:10px;line-height:1.4;letter-spacing:.1em;color:#586f60;margin:0 0 16px}
+.zk-reading:has(.zk-horizon) .zk-fragment-text{font-size:clamp(16px,4.35vw,22px);font-style:normal}
+.zk-final-stage{width:min(100%,350px);aspect-ratio:105/148;border:1px solid #c8cdbf;background:#fffdf6;padding:20px;box-shadow:0 12px 32px #34453e13;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.zk-final-stage .zk-ring{border-radius:0;inset:10px;background:none;box-shadow:none;border-color:#aeb9a144}
+.zk-final-stage .zk-halo{position:relative;inset:auto;width:64%;aspect-ratio:1;opacity:.85;transform:none;flex-shrink:0}
+.zk-final-stage .zk-halo .zk-glyph{width:100%;height:auto}
+.zk-final-reading{width:100%;min-height:0;cursor:default;border-radius:0;background:none;padding:0 3px}
+.zk-final-reading .zk-fragment-text{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-style:normal;color:#637c6c;margin:0 0 18px}
+.zk-final-verse{font:italic clamp(16px,4.2vw,20px)/1.5 Georgia,serif;color:#304a3c}
+.zk-final-verse p{margin:4px 0}
+.zk-final-stage:after{content:'Poezaï •°';font:13px Georgia,serif;color:#6b7f70;margin-top:8px;letter-spacing:.1em}
+.zk-drift-controls button{border:1px solid #97a99055}
+.zk-drift-controls button:hover{background:#e5e9dd}
+@media(max-height:700px){.zk-final-stage{max-width:min(100%,310px)}}
