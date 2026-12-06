@@ -1,5 +1,5 @@
-// Authored sensory journeys. All scenes stay within their original glyph family.
-export type Drift={glyph:number;id:string;passages:string[];title:string;horizon:string;opening:string;zaiku:string[]};
+// Authored sensory journeys; every invitation remains optional and tied to the same glyph.
+export type Drift={glyph:number;id:string;passages:string[];title:string;horizon:string;opening:string;zaiku:string[];suspension:string;rendezvous:string};
 export const drifts:Drift[]=[
   {
     "glyph": 0,
@@ -21,7 +21,9 @@ export const drifts:Drift[]=[
       "Déroule une pelure d’orange,",
       "pose-la dans un rayon de jour,",
       "laisse la lumière passer entre ses tours."
-    ]
+    ],
+    "suspension": "Un instant, laisse cette courbe avec toi. Rien à en faire, pour l’instant.",
+    "rendezvous": "Plus tard, peut-être retrouveras-tu un peu de cette lumière dans un détour familier…"
   },
   {
     "glyph": 0,
@@ -43,7 +45,9 @@ export const drifts:Drift[]=[
       "Prends une coquille ou dessine-la,",
       "suis ses tours du bout du doigt,",
       "arrête-toi là où le chemin s’ouvre."
-    ]
+    ],
+    "suspension": "Tu peux emporter le dessin de ces tours, comme une petite coquille dans une poche.",
+    "rendezvous": "Et un jour, ailleurs que sur une coquille, peut-être retrouveras-tu ce chemin qui revient en s’ouvrant…"
   },
   {
     "glyph": 0,
@@ -65,7 +69,9 @@ export const drifts:Drift[]=[
       "Fais tourner l’eau d’une tasse,",
       "retire doucement la cuillère,",
       "regarde ce qui continue de tourner."
-    ]
+    ],
+    "suspension": "Laisse un instant ce dernier tour dans ton regard.",
+    "rendezvous": "Il se pourrait qu’un autre jour, dans un tout autre moment, quelque chose te rappelle ce mouvement après le geste…"
   },
   {
     "glyph": 1,
@@ -87,7 +93,9 @@ export const drifts:Drift[]=[
       "Fais tomber une goutte dans l’eau,",
       "garde les yeux sur le premier cercle,",
       "puis laisse ton regard gagner le bord."
-    ]
+    ],
+    "suspension": "Garde, si tu veux, l’image de ces ronds qui s’éloignent.",
+    "rendezvous": "Peut-être un jour remarqueras-tu, ailleurs que dans l’eau, un tout petit début qui dessine de grands ronds…"
   },
   {
     "glyph": 1,
@@ -109,7 +117,9 @@ export const drifts:Drift[]=[
       "Dessine de petits ronds dans un grand,",
       "laisse des espaces larges et étroits,",
       "puis pose ta main sur leur cœur."
-    ]
+    ],
+    "suspension": "Ces ronds serrés les uns contre les autres peuvent rester là, un peu, dans ton souvenir.",
+    "rendezvous": "Au détour d’une journée, peut-être une autre image te reviendra-t-elle avec tous ses petits ronds autour…"
   },
   {
     "glyph": 1,
@@ -131,7 +141,9 @@ export const drifts:Drift[]=[
       "Pose une tasse au fond légèrement humide,",
       "soulève-la sans effacer sa trace,",
       "laisse le rond sécher devant toi."
-    ]
+    ],
+    "suspension": "Tu peux laisser cette trace ronde sécher aussi dans ton imaginaire.",
+    "rendezvous": "Un autre jour, un détail presque effacé pourrait te rappeler ce petit rond sans tasse…"
   },
   {
     "glyph": 2,
@@ -153,7 +165,9 @@ export const drifts:Drift[]=[
       "Fais onduler un tissu léger,",
       "suis un pli qui court jusqu’au bord,",
       "puis regarde le jour entre ses plis."
-    ]
+    ],
+    "suspension": "Laisse cette vague de tissu poursuivre un peu son chemin, si elle en a envie.",
+    "rendezvous": "Peut-être retrouveras-tu cette drôle de mer, un jour où il n’y aura ni eau ni rideau…"
   },
   {
     "glyph": 2,
@@ -175,7 +189,9 @@ export const drifts:Drift[]=[
       "Tiens deux brins d’herbe côte à côte,",
       "laisse le vent jouer avec leurs pointes,",
       "regarde la vague qui passe entre eux."
-    ]
+    ],
+    "suspension": "Garde un peu de ce vent vert, sans chercher à le retenir.",
+    "rendezvous": "Ailleurs, un léger mouvement pourrait un jour te rappeler la vague entre les brins…"
   },
   {
     "glyph": 2,
@@ -197,7 +213,9 @@ export const drifts:Drift[]=[
       "Pose un bol d’eau près du jour,",
       "effleure sa surface du bout du doigt,",
       "regarde la lumière devenir vague."
-    ]
+    ],
+    "suspension": "Ce petit morceau de ciel peut continuer de danser dans ton souvenir.",
+    "rendezvous": "Et peut-être, sans y avoir pensé, retrouveras-tu cette danse dans une lumière tout à fait différente…"
   },
   {
     "glyph": 3,
@@ -219,7 +237,9 @@ export const drifts:Drift[]=[
       "Place une feuille devant la lumière,",
       "suis un de ses petits chemins,",
       "puis celui que tu n’as pas pris."
-    ]
+    ],
+    "suspension": "Emporte l’image de ces petits chemins, sans avoir à en choisir un.",
+    "rendezvous": "Au détour d’un jour ordinaire, peut-être un autre dessin te rappellera-t-il tous ces ailleurs…"
   },
   {
     "glyph": 3,
@@ -241,7 +261,9 @@ export const drifts:Drift[]=[
       "Dessine une ligne sur du papier,",
       "laisse-la se partager en petits chemins,",
       "puis choisis-en un à suivre du doigt."
-    ]
+    ],
+    "suspension": "Laisse ces petits traits ouverts dans ton imaginaire.",
+    "rendezvous": "Un autre jour, peut-être reconnaîtras-tu quelque chose de ce chemin qui se partage, loin de ce vieux mur…"
   },
   {
     "glyph": 3,
@@ -263,7 +285,9 @@ export const drifts:Drift[]=[
       "Ouvre doucement ta main,",
       "suis deux lignes qui se séparent,",
       "regarde leur dessin changer quand tu la replies."
-    ]
+    ],
+    "suspension": "Tu peux garder un peu de cette carte qui se plie et se déplie.",
+    "rendezvous": "Il se pourrait qu’un geste familier te rappelle un jour ces chemins sous la peau…"
   },
   {
     "glyph": 4,
@@ -285,7 +309,9 @@ export const drifts:Drift[]=[
       "Regarde la vapeur d’une boisson chaude, à distance,",
       "suis une petite forme qui se défait,",
       "laisse-la partir sans lui donner de nom."
-    ]
+    ],
+    "suspension": "Tu n’as pas besoin de retenir le nuage ni de lui donner un nom.",
+    "rendezvous": "Peut-être une autre forme sans nom passera-t-elle dans ton regard, au détour d’une journée…"
   },
   {
     "glyph": 4,
@@ -307,7 +333,9 @@ export const drifts:Drift[]=[
       "Ajoute une goutte de lait dans un verre d’eau,",
       "ne remue pas tout de suite,",
       "regarde les bords du petit nuage."
-    ]
+    ],
+    "suspension": "Laisse ce petit nuage finir de se mêler dans ton souvenir.",
+    "rendezvous": "Il se pourrait qu’ailleurs, loin du verre, une nuance te rappelle ce blanc dans le clair…"
   },
   {
     "glyph": 4,
@@ -329,7 +357,9 @@ export const drifts:Drift[]=[
       "Sur une vitre embuée, trace un petit rond,",
       "regarde le monde à travers lui,",
       "puis à travers la buée autour."
-    ]
+    ],
+    "suspension": "Tu peux garder ensemble la trouée et le voile, sans choisir entre eux.",
+    "rendezvous": "Un de ces jours, peut-être une lumière un peu floue te rappellera-t-elle ce carreau…"
   },
   {
     "glyph": 5,
@@ -351,7 +381,9 @@ export const drifts:Drift[]=[
       "Effleure une écorce sans la détacher,",
       "regarde ses creux et ses bosses,",
       "puis change de côté pour retrouver la lumière."
-    ]
+    ],
+    "suspension": "Emporte, si tu veux, un peu de ces montagnes de bois.",
+    "rendezvous": "Plus tard, un autre relief, une autre lumière pourraient te rappeler ce petit paysage…"
   },
   {
     "glyph": 5,
@@ -373,7 +405,9 @@ export const drifts:Drift[]=[
       "Froisse une feuille de papier déjà utilisée,",
       "déplie-la doucement près d’une lampe,",
       "regarde les montagnes qui restent."
-    ]
+    ],
+    "suspension": "Laisse quelques-uns de ces plis dans un coin de ton imaginaire.",
+    "rendezvous": "Peut-être retrouveras-tu, ailleurs que dans le papier, ces montagnes minuscules sous une lumière nouvelle…"
   },
   {
     "glyph": 5,
@@ -395,7 +429,9 @@ export const drifts:Drift[]=[
       "Ouvre lentement une fermeture éclair,",
       "puis rapproche ses deux rangées,",
       "regarde comment leurs creux se retrouvent."
-    ]
+    ],
+    "suspension": "Tu peux garder en mémoire ces deux petits bords, avec leurs creux et leurs pointes.",
+    "rendezvous": "Un jour, une forme inattendue pourrait te rappeler leur façon de s’ajuster…"
   },
   {
     "glyph": 6,
@@ -417,7 +453,9 @@ export const drifts:Drift[]=[
       "Trouve un pissenlit blanc dehors,",
       "laisse le vent choisir le moment,",
       "suis des yeux une graine qui s’en va."
-    ]
+    ],
+    "suspension": "Laisse quelques rayons de cette petite étoile voyager dans ton imaginaire.",
+    "rendezvous": "Et peut-être qu’ailleurs, loin des pissenlits, un petit départ te rappellera ce dessin…"
   },
   {
     "glyph": 6,
@@ -439,7 +477,9 @@ export const drifts:Drift[]=[
       "Sépare les quartiers d’un agrume,",
       "dispose-les en étoile sur une assiette,",
       "regarde la place de leur ancien cœur."
-    ]
+    ],
+    "suspension": "Garde, si tu veux, cette étoile qui tient dans une main.",
+    "rendezvous": "Plus tard, un tout autre détail pourrait te rappeler ces rayons autour d’un même cœur…"
   },
   {
     "glyph": 6,
@@ -461,7 +501,9 @@ export const drifts:Drift[]=[
       "Allume une lampe dans un coin,",
       "place trois objets dans sa lumière,",
       "regarde la couleur qu’elle prend sur chacun."
-    ]
+    ],
+    "suspension": "Un peu de cette lumière peut rester dans ton regard.",
+    "rendezvous": "Et peut-être retrouveras-tu un jour, ailleurs que dans une pièce éclairée, ces chemins qui partent d’un même point…"
   },
   {
     "glyph": 7,
@@ -483,7 +525,9 @@ export const drifts:Drift[]=[
       "Croise deux fils de couleurs différentes,",
       "passe l’un dessus puis dessous,",
       "regarde le petit dessin né entre eux."
-    ]
+    ],
+    "suspension": "Laisse ces fils se croiser encore un peu dans ton imaginaire.",
+    "rendezvous": "Au détour d’une journée, peut-être un autre petit dessin te rappellera-t-il cette étoffe…"
   },
   {
     "glyph": 7,
@@ -505,7 +549,9 @@ export const drifts:Drift[]=[
       "Fais se croiser les ombres de tes mains,",
       "écarte-les puis rapproche-les doucement,",
       "regarde les formes qui naissent entre elles."
-    ]
+    ],
+    "suspension": "Tu peux garder cette forme qui n’appartenait à aucune des deux ombres.",
+    "rendezvous": "Un jour, dans un autre décor, quelque chose pourrait te rappeler ce dessin né entre deux…"
   },
   {
     "glyph": 7,
@@ -527,7 +573,9 @@ export const drifts:Drift[]=[
       "Croise deux rubans sur une table,",
       "écarte un peu leurs croisements,",
       "regarde les petits espaces qu’ils dessinent."
-    ]
+    ],
+    "suspension": "Garde un peu de ces petites fenêtres entre les fils.",
+    "rendezvous": "Et peut-être qu’ailleurs, loin des rubans, un espace entre deux formes te rappellera leur dessin…"
   },
   {
     "glyph": 8,
@@ -549,7 +597,9 @@ export const drifts:Drift[]=[
       "Dépose quelques petits miroirs de papier brillant,",
       "tourne-les vers le jour,",
       "regarde les éclats sans les réunir."
-    ]
+    ],
+    "suspension": "Emporte quelques éclats de ce ciel, sans avoir à les rassembler.",
+    "rendezvous": "Un autre jour, peut-être retrouveras-tu un peu de ce grand ciel dans de tout petits morceaux…"
   },
   {
     "glyph": 8,
@@ -571,7 +621,9 @@ export const drifts:Drift[]=[
       "Déchire un papier usagé en petits morceaux,",
       "dispose-les avec un peu d’espace,",
       "regarde le pays qui apparaît entre eux."
-    ]
+    ],
+    "suspension": "Laisse ces petites îles et leurs espaces dans ton souvenir.",
+    "rendezvous": "Et peut-être un autre paysage, fait de tout petits bouts, te rappellera-t-il un jour ce mur…"
   },
   {
     "glyph": 8,
@@ -593,7 +645,9 @@ export const drifts:Drift[]=[
       "Dispose quelques bouts de papier coloré,",
       "laisse un petit vide entre chacun,",
       "recule pour découvrir leur dessin commun."
-    ]
+    ],
+    "suspension": "Tu peux garder l’image de ces morceaux, avec le blanc entre eux.",
+    "rendezvous": "Plus tard, ailleurs que sur le sol, un autre assemblage pourrait te rappeler ce dessin…"
   },
   {
     "glyph": 9,
@@ -615,7 +669,9 @@ export const drifts:Drift[]=[
       "Dépose deux gouttes d’eau sur une assiette,",
       "incline-la doucement pour les rapprocher,",
       "suis le chemin qu’elles prennent ensemble."
-    ]
+    ],
+    "suspension": "Garde quelque part ces deux petits morceaux de ciel, si tu en as envie.",
+    "rendezvous": "Et au détour d’une journée, peut-être retrouveras-tu, ailleurs que dans l’eau, quelque chose de ce même dessin…"
   },
   {
     "glyph": 9,
@@ -637,7 +693,9 @@ export const drifts:Drift[]=[
       "Trace deux chemins dans du sable ou sur du papier,",
       "laisse-les se rejoindre au même endroit,",
       "puis prolonge leur chemin commun."
-    ]
+    ],
+    "suspension": "Laisse ce sentier continuer au-delà de l’arbre, dans ton imaginaire.",
+    "rendezvous": "Peut-être un jour reconnaîtras-tu, dans un tout autre paysage, ces deux chemins qui n’en font plus qu’un…"
   },
   {
     "glyph": 9,
@@ -659,7 +717,9 @@ export const drifts:Drift[]=[
       "Rassemble un tissu entre deux doigts,",
       "regarde les plis venir au même point,",
       "puis laisse-le s’ouvrir sur la table."
-    ]
+    ],
+    "suspension": "Tu peux emporter cette petite trace de tissu, même lorsqu’il est déplié.",
+    "rendezvous": "Ailleurs, un jour, quelque chose pourrait te rappeler tous ces plis venus au même endroit…"
   },
   {
     "glyph": 10,
@@ -681,7 +741,9 @@ export const drifts:Drift[]=[
       "Trace deux lignes côte à côte dans du sable ou du papier,",
       "suis chacune d’un doigt,",
       "puis regarde le petit espace entre elles."
-    ]
+    ],
+    "suspension": "Garde un peu de ces lignes et du sable entre elles.",
+    "rendezvous": "Il se pourrait qu’un autre jour, loin du sable, deux choses côte à côte te rappellent ce dessin…"
   },
   {
     "glyph": 10,
@@ -703,7 +765,9 @@ export const drifts:Drift[]=[
       "Trace deux lignes sur une feuille,",
       "laisse-les courir côte à côte,",
       "dessine un petit point dans le blanc entre elles."
-    ]
+    ],
+    "suspension": "Tu peux laisser ce blanc entre les lignes, sans rien y écrire.",
+    "rendezvous": "Peut-être retrouveras-tu ailleurs, dans une journée ordinaire, un peu de cette place laissée libre…"
   },
   {
     "glyph": 10,
@@ -725,7 +789,9 @@ export const drifts:Drift[]=[
       "Place deux bandes de papier côte à côte,",
       "laisse tomber le jour sur elles,",
       "regarde comment leurs ombres se dessinent."
-    ]
+    ],
+    "suspension": "Emporte ces deux bandes de jour, chacune avec sa couleur.",
+    "rendezvous": "Et peut-être une autre lumière, un autre jour, te rappellera cette façon d’aller côte à côte…"
   },
   {
     "glyph": 11,
@@ -747,7 +813,9 @@ export const drifts:Drift[]=[
       "Balance doucement un petit ruban tenu en main,",
       "laisse-le revenir plusieurs fois,",
       "regarde ce qui change à chaque retour."
-    ]
+    ],
+    "suspension": "Laisse ce dernier aller-retour finir tranquillement dans ton imaginaire.",
+    "rendezvous": "Un autre jour, dans un geste familier, peut-être retrouveras-tu un peu de ce retour jamais tout à fait pareil…"
   },
   {
     "glyph": 11,
@@ -769,7 +837,9 @@ export const drifts:Drift[]=[
       "Fais rouler un objet rond sur une table,",
       "suis une petite marque sur son bord,",
       "retrouve-la un peu plus loin."
-    ]
+    ],
+    "suspension": "Garde l’image de ce petit point qui revient toujours un peu plus loin.",
+    "rendezvous": "Et peut-être, ailleurs que sur une roue, reconnaîtras-tu un jour ce rond qui voyage…"
   },
   {
     "glyph": 11,
@@ -791,7 +861,9 @@ export const drifts:Drift[]=[
       "Regarde une horloge et l’ombre près d’elle,",
       "reviens quand tu en auras envie,",
       "retrouve le rond et le jour qui a changé."
-    ]
+    ],
+    "suspension": "Tu peux emporter le dessin du rond, avec le jour qui passe autour.",
+    "rendezvous": "Plus tard, un petit retour du quotidien pourrait te rappeler cette horloge et son ombre…"
   }
 ];
 export function nextDrift(glyph:number,recent:string[]):Drift{
