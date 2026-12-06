@@ -1,9 +1,6 @@
 // Local A6 PDF export. The illustrated card is rendered at 300 dpi,
 // then embedded as a single JPEG in a standards-compatible PDF 1.4.
-export type CardData={glyph:number;title:string;zaiku:string[]};
-const QR=[
-'1111111010010100001111111','1000001000111100101000001','1011101010101111001011101','1011101000100110001011101','1011101001100110001011101','1000001011010100001000001','1111111010101010101111111','0000000001011011100000000','1010001101011001000100101','0000000111010001101101011','0111111100011101100111101','1100000011011011111001000','1110001011001000101000001','0010110100100101001100011','1111111000010101001001101','0010100000110000101110000','1100111001101010111110010','0000000011110100100010001','1111111011011000101010001','1000001001000001100010001','1011101001110001111110010','1011101000111001010010110','1011101010011111100111011','1000001001000010101110000','1111111011010000110001001'];
-// Exact URL https://poezai.vercel.app/; quiet zone added at rendering.
+export type CardData={glyph:number;title:string;zaiku:string[];rendezvous?:string};
 function glyph(ctx:CanvasRenderingContext2D,id:number){
  const line=(points:number[][],close=false)=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(close)ctx.closePath();ctx.stroke()};
  const circle=(x:number,y:number,r:number,fill=false)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);fill?ctx.fill():ctx.stroke()};
@@ -30,17 +27,23 @@ function makeCanvas(card:CardData){
  ctx.strokeStyle='#c8cbbd';ctx.lineWidth=2;ctx.strokeRect(56,56,w-112,h-112);
  ctx.textAlign='center';ctx.fillStyle='#354e43';
  ctx.font='68px Georgia, serif';ctx.fillText('Poezaï •°',w/2,170);
- ctx.save();ctx.translate(w/2-350,240);ctx.scale(7,7);
+ ctx.save();ctx.translate(w/2-285,215);ctx.scale(5.7,5.7);
  ctx.strokeStyle='#647f70';ctx.fillStyle='#647f70';ctx.lineWidth=.48;glyph(ctx,card.glyph);ctx.restore();
- ctx.font='27px Georgia, serif';ctx.fillStyle='#65796b';ctx.fillText(card.title.toUpperCase(),w/2,1040,1060);
+ ctx.font='27px Georgia, serif';ctx.fillStyle='#65796b';ctx.fillText(card.title.toUpperCase(),w/2,840,1060);
  ctx.fillStyle='#2e493c';ctx.font='italic 43px Georgia, serif';
  let size=43;while(card.zaiku.some(line=>ctx.measureText(line).width>1050)&&size>29){size--;ctx.font='italic '+size+'px Georgia, serif'}
- card.zaiku.forEach((line,i)=>ctx.fillText(line,w/2,1145+i*79,1050));
- ctx.strokeStyle='#a5af9c';ctx.beginPath();ctx.moveTo(505,1415);ctx.lineTo(735,1415);ctx.stroke();
- ctx.font='26px Georgia, serif';ctx.fillStyle='#54675a';ctx.fillText('Cultiver son regard hypnopoétique sur le monde.',w/2,1475,1050);
- const m=5, qrSize=33*m, qx=(w-qrSize)/2,qy=1500;ctx.fillStyle='#fff';ctx.fillRect(qx,qy,qrSize,qrSize);ctx.fillStyle='#263a31';
- QR.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1')ctx.fillRect(qx+(x+4)*m,qy+(y+4)*m,m,m)}));
- ctx.font='22px Georgia, serif';ctx.fillText('poezai.vercel.app',w/2,1693);
+ card.zaiku.forEach((line,i)=>ctx.fillText(line,w/2,935+i*67,1050));
+ ctx.strokeStyle='#a5af9c';ctx.beginPath();ctx.moveTo(505,1140);ctx.lineTo(735,1140);ctx.stroke();
+ if(card.rendezvous){
+  ctx.fillStyle='#54675a';ctx.font='italic 35px Georgia, serif';
+  const lines:string[]=[];let current='';
+  for(const word of card.rendezvous.split(/\s+/)){const candidate=current?current+' '+word:word;if(ctx.measureText(candidate).width>1000&&current){lines.push(current);current=word}else current=candidate}
+  if(current)lines.push(current);
+  lines.forEach((line,i)=>ctx.fillText(line,w/2,1220+i*52,1040));
+ }
+ ctx.fillStyle='#65796b';ctx.font='27px Georgia, serif';ctx.fillText('LES PETITS RIENS QUI CHANGENT TOUT',w/2,1560,1050);
+ ctx.font='25px Georgia, serif';ctx.fillText('Un jeu de contemplation hypnopoétique',w/2,1608,1050);
+ ctx.font='22px Georgia, serif';ctx.fillText('poezai.vercel.app',w/2,1652);
  return c;
 }
 export async function cardPDF(card:CardData):Promise<File>{
