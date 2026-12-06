@@ -11,11 +11,14 @@ export const drifts:Drift[]=[
       "Dans une coquille aussi, le chemin du retour dessine un espace nouveau autour de l’ancien.",
       "Il n’y a pas deux fois le même rivage sur cette petite mer enroulée.",
       "Et quand la dernière courbe s’ouvre, il reste sur la table une couleur que le parfum semble prolonger.",
-      "Reprendre un chemin familier n’est pas remonter le temps : le paysage, le regard et leur rencontre se sont déplacés. La spirale invite à éprouver cette différence au cœur du retour."
+      "Nous aussi, nous revenons parfois vers des lieux, des visages, des questions que nous croyions connaître. Le chemin semble familier ; pourtant quelque chose s’est déplacé.",
+      "Retrouver sa maison d’enfance après des années, c’est peut-être rencontrer deux paysages à la fois : celui qui nous entoure et celui que nous portions en nous.",
+      "Comme les tours de cette pelure, nos retours peuvent rester proches les uns des autres sans jamais se superposer.",
+      "Que devient le familier lorsque celui qui le retrouve a changé ?"
     ],
     "title": "Revenir autrement",
     "horizon": "Le devenir",
-    "opening": "Reprendre un chemin familier n’est pas remonter le temps : le paysage, le regard et leur rencontre se sont déplacés. La spirale invite à éprouver cette différence au cœur du retour.",
+    "opening": "Nous aussi, nous revenons parfois vers des lieux, des visages, des questions que nous croyions connaître. Le chemin semble familier ; pourtant quelque chose s’est déplacé.\n\nRetrouver sa maison d’enfance après des années, c’est peut-être rencontrer deux paysages à la fois : celui qui nous entoure et celui que nous portions en nous.\n\nComme les tours de cette pelure, nos retours peuvent rester proches les uns des autres sans jamais se superposer.\n\nQue devient le familier lorsque celui qui le retrouve a changé ?",
     "zaiku": [
       "Déroule une pelure d’orange,",
       "retrouve la courbe précédente,",
@@ -32,11 +35,14 @@ export const drifts:Drift[]=[
       "Un escalier en spirale connaît lui aussi cette étrange géographie : retrouver une direction à une autre hauteur.",
       "Peut-être le dessin d’une coquille est-il une manière de rendre le temps visible, tour après tour.",
       "Le petit centre demeure, entouré de tous ses devenirs.",
-      "Chaque tour garde le voisinage des autres sans les reproduire. La coquille rend sensible une continuité qui se transforme sans devoir renier ses premières formes."
+      "Une voix d’enfant demeure parfois reconnaissable dans celle de l’adulte. Les années l’ont entourée de nuances nouvelles.",
+      "Nous changeons de métier, de liens, de manières de comprendre le monde ; certaines traces de nos premières histoires demeurent parmi ces transformations.",
+      "Comme la coquille, une existence peut grandir autour de formes qu’elle n’habite plus tout à fait.",
+      "Combien d’anciens nous-mêmes habitent encore nos manières nouvelles d’être au monde ?"
     ],
     "title": "Habiter ses devenirs",
     "horizon": "Le devenir",
-    "opening": "Chaque tour garde le voisinage des autres sans les reproduire. La coquille rend sensible une continuité qui se transforme sans devoir renier ses premières formes.",
+    "opening": "Une voix d’enfant demeure parfois reconnaissable dans celle de l’adulte. Les années l’ont entourée de nuances nouvelles.\n\nNous changeons de métier, de liens, de manières de comprendre le monde ; certaines traces de nos premières histoires demeurent parmi ces transformations.\n\nComme la coquille, une existence peut grandir autour de formes qu’elle n’habite plus tout à fait.\n\nCombien d’anciens nous-mêmes habitent encore nos manières nouvelles d’être au monde ?",
     "zaiku": [
       "Suis le dessin d’une coquille,",
       "d’un retour à l’autre,",
@@ -53,11 +59,14 @@ export const drifts:Drift[]=[
       "Dans cette courbe, le mouvement a laissé une empreinte qui n’a pas besoin de surface solide.",
       "Comme une écriture dont l’encre serait le geste lui-même.",
       "Le tourbillon s’élargit, se défait, et la tasse retrouve son ciel immobile.",
-      "Un geste peut se prolonger après avoir cessé. Le tourbillon invite à contempler la trace mouvante de ce qui a eu lieu et la façon dont elle se transforme."
+      "Une conversation peut continuer de tourner en nous lorsque les deux personnes se sont déjà séparées.",
+      "Une phrase entendue autrefois revient quelquefois avec un sens différent, comme un mouvement qui rencontre une eau nouvelle.",
+      "Ce qui nous arrive ne s’achève pas toujours avec l’instant où cela nous arrive. Il reste parfois des courbes que le temps redessine.",
+      "Quels gestes continuent leur voyage en nous, après que les mains se sont retirées ?"
     ],
     "title": "Après le geste",
     "horizon": "Le devenir",
-    "opening": "Un geste peut se prolonger après avoir cessé. Le tourbillon invite à contempler la trace mouvante de ce qui a eu lieu et la façon dont elle se transforme.",
+    "opening": "Une conversation peut continuer de tourner en nous lorsque les deux personnes se sont déjà séparées.\n\nUne phrase entendue autrefois revient quelquefois avec un sens différent, comme un mouvement qui rencontre une eau nouvelle.\n\nCe qui nous arrive ne s’achève pas toujours avec l’instant où cela nous arrive. Il reste parfois des courbes que le temps redessine.\n\nQuels gestes continuent leur voyage en nous, après que les mains se sont retirées ?",
     "zaiku": [
       "Remue l’eau d’une tasse,",
       "puis retire la cuillère,",
@@ -74,11 +83,14 @@ export const drifts:Drift[]=[
       "Comme si une seule syllabe avait traversé plusieurs paysages sans changer de voix.",
       "Les rides de l’eau deviennent les anneaux invisibles d’un instant.",
       "Le cercle le plus lointain s’efface. Il est difficile de dire où finit le geste de la goutte.",
-      "Les cercles rendent perceptible une distance qui grandit autour d’un même lieu. Ils ouvrent la question de notre rapport à ce qui nous entoure, du plus proche au plus lointain."
+      "Une parole adressée à une seule personne peut rejoindre, de proche en proche, des gens dont nous ignorons jusqu’au nom.",
+      "Nos appartenances ressemblent parfois à ces cercles : une maison, quelques visages, une rue, un monde plus vaste, autour d’un même ici.",
+      "Il arrive que nous ne voyions que la première ride de nos gestes, alors que d’autres en rencontrent le bord lointain.",
+      "Jusqu’où peut voyager un instant qui semblait n’appartenir qu’à nous ?"
     ],
     "title": "L’immense à partir d’ici",
     "horizon": "L’intime et l’immensité",
-    "opening": "Les cercles rendent perceptible une distance qui grandit autour d’un même lieu. Ils ouvrent la question de notre rapport à ce qui nous entoure, du plus proche au plus lointain.",
+    "opening": "Une parole adressée à une seule personne peut rejoindre, de proche en proche, des gens dont nous ignorons jusqu’au nom.\n\nNos appartenances ressemblent parfois à ces cercles : une maison, quelques visages, une rue, un monde plus vaste, autour d’un même ici.\n\nIl arrive que nous ne voyions que la première ride de nos gestes, alors que d’autres en rencontrent le bord lointain.\n\nJusqu’où peut voyager un instant qui semblait n’appartenir qu’à nous ?",
     "zaiku": [
       "Dépose une goutte dans l’eau,",
       "garde son point de départ en vue,",
@@ -95,11 +107,14 @@ export const drifts:Drift[]=[
       "Une forêt entière semble avoir confié quelques-unes de ses années à ce petit disque.",
       "Le temps, ici, ne passe plus devant nous : il prend de la place.",
       "Sous la lumière, les anneaux ressemblent aux rides d’une eau devenue immobile.",
-      "Les anneaux du bois donnent une forme à des saisons qui ne sont plus présentes. Ils invitent à éprouver le temps comme une épaisseur, plutôt que comme une suite de disparitions."
+      "Un visage familier peut contenir plusieurs âges, comme le bois contient plusieurs saisons.",
+      "Les histoires d’une famille, les lieux habités, les gestes appris autrefois entourent parfois un même souvenir de nouvelles épaisseurs.",
+      "Toutes les années ne laissent pas la même largeur. Certaines durent encore dans nos mémoires alors que d’autres deviennent presque invisibles.",
+      "De quelles saisons sommes-nous faits, autour de ce cœur que nous ne saurions exactement situer ?"
     ],
     "title": "Les épaisseurs du temps",
     "horizon": "L’intime et l’immensité",
-    "opening": "Les anneaux du bois donnent une forme à des saisons qui ne sont plus présentes. Ils invitent à éprouver le temps comme une épaisseur, plutôt que comme une suite de disparitions.",
+    "opening": "Un visage familier peut contenir plusieurs âges, comme le bois contient plusieurs saisons.\n\nLes histoires d’une famille, les lieux habités, les gestes appris autrefois entourent parfois un même souvenir de nouvelles épaisseurs.\n\nToutes les années ne laissent pas la même largeur. Certaines durent encore dans nos mémoires alors que d’autres deviennent presque invisibles.\n\nDe quelles saisons sommes-nous faits, autour de ce cœur que nous ne saurions exactement situer ?",
     "zaiku": [
       "Cherche les anneaux d’une souche,",
       "suis un cercle autour du cœur,",
@@ -116,11 +131,14 @@ export const drifts:Drift[]=[
       "Comme les rives d’un lac qui conserveraient la mémoire de l’eau retirée.",
       "Le bord raconte la présence par son absence même.",
       "Et ce presque rien s’assèche, change de couleur, devient une mince ligne de temps.",
-      "Une trace ronde rend une absence perceptible sans la remplacer. Elle ouvre une contemplation de ce qui demeure d’une présence dans les choses familières."
+      "Une place vide à table peut rappeler une conversation, sans qu’aucune voix ne s’y fasse entendre.",
+      "Il existe des lieux où l’on retrouve quelqu’un dans un détail : une façon de ranger les livres, un objet, le contour d’une habitude partagée.",
+      "Ces présences ne reviennent pas à l’identique. Elles prennent parfois la forme d’un espace qu’elles ont laissé en nous.",
+      "Comment une absence peut-elle encore avoir un contour dans notre quotidien ?"
     ],
     "title": "Une présence en creux",
     "horizon": "L’intime et l’immensité",
-    "opening": "Une trace ronde rend une absence perceptible sans la remplacer. Elle ouvre une contemplation de ce qui demeure d’une présence dans les choses familières.",
+    "opening": "Une place vide à table peut rappeler une conversation, sans qu’aucune voix ne s’y fasse entendre.\n\nIl existe des lieux où l’on retrouve quelqu’un dans un détail : une façon de ranger les livres, un objet, le contour d’une habitude partagée.\n\nCes présences ne reviennent pas à l’identique. Elles prennent parfois la forme d’un espace qu’elles ont laissé en nous.\n\nComment une absence peut-elle encore avoir un contour dans notre quotidien ?",
     "zaiku": [
       "Soulève ta tasse,",
       "regarde le cercle qu’elle laisse,",
@@ -137,11 +155,14 @@ export const drifts:Drift[]=[
       "La mer aussi transporte une forme plus loin que chacune des gouttes qui la composent.",
       "Le vent devient visible dans un tissu, comme une musique dans le mouvement d’une main.",
       "Puis le pli revient, et la fenêtre retrouve une autre façon de laisser entrer le jour.",
-      "Le rideau fait apparaître un mouvement qui traverse une forme sans l’emporter. Il rend sensible la coexistence de la stabilité et du changement."
+      "Une émotion peut traverser toute une journée sans que les murs, les objets ou les personnes qui l’entourent aient changé de place.",
+      "Une même maison accueille des heures d’agitation, des moments d’attente, puis un calme dont rien n’avait annoncé la venue.",
+      "Ce que nous éprouvons change parfois la manière dont le monde se présente, comme le vent change le tissu et la lumière qui le traverse.",
+      "Qu’est-ce qui demeure lorsque tant de mouvements nous traversent ?"
     ],
     "title": "La mer immobile",
     "horizon": "L’impermanence",
-    "opening": "Le rideau fait apparaître un mouvement qui traverse une forme sans l’emporter. Il rend sensible la coexistence de la stabilité et du changement.",
+    "opening": "Une émotion peut traverser toute une journée sans que les murs, les objets ou les personnes qui l’entourent aient changé de place.\n\nUne même maison accueille des heures d’agitation, des moments d’attente, puis un calme dont rien n’avait annoncé la venue.\n\nCe que nous éprouvons change parfois la manière dont le monde se présente, comme le vent change le tissu et la lumière qui le traverse.\n\nQu’est-ce qui demeure lorsque tant de mouvements nous traversent ?",
     "zaiku": [
       "Regarde un rideau qui ondule,",
       "suis un pli qui traverse le tissu,",
@@ -158,11 +179,14 @@ export const drifts:Drift[]=[
       "De proche en proche, le champ semble prononcer une longue phrase sans déplacer ses lettres.",
       "La lumière change de côté sur les brins, et le vent prend une couleur.",
       "La vague disparaît derrière un talus. La prairie continue d’être là.",
-      "La prairie demeure tandis que la vague change de lieu. Cette contemplation invite à distinguer ce qui passe de ce qui accueille le passage."
+      "Un rire qui passe d’un visage à l’autre, une chanson reprise par plusieurs voix : parfois ce qui voyage n’est pas une personne, mais un mouvement entre les personnes.",
+      "Une inquiétude, une joie, une attention peuvent également circuler dans un groupe, chacune rencontrant une manière singulière de les accueillir.",
+      "La prairie nous offre l’image d’une expérience commune dont chaque brin garde sa propre place.",
+      "Quelles vagues traversent nos vies sans appartenir entièrement à personne ?"
     ],
     "title": "Ce qui voyage",
     "horizon": "L’impermanence",
-    "opening": "La prairie demeure tandis que la vague change de lieu. Cette contemplation invite à distinguer ce qui passe de ce qui accueille le passage.",
+    "opening": "Un rire qui passe d’un visage à l’autre, une chanson reprise par plusieurs voix : parfois ce qui voyage n’est pas une personne, mais un mouvement entre les personnes.\n\nUne inquiétude, une joie, une attention peuvent également circuler dans un groupe, chacune rencontrant une manière singulière de les accueillir.\n\nLa prairie nous offre l’image d’une expérience commune dont chaque brin garde sa propre place.\n\nQuelles vagues traversent nos vies sans appartenir entièrement à personne ?",
     "zaiku": [
       "Regarde une herbe dans le vent,",
       "puis celle qui pousse à côté,",
@@ -179,11 +203,14 @@ export const drifts:Drift[]=[
       "Les vagues prêtent au ciel leurs courbes, puis les lui reprennent.",
       "Le paysage devient un instrument dont l’eau change continuellement la note.",
       "Lorsque le mouvement s’apaise, les contours reviennent, mais la danse reste dans le souvenir.",
-      "Un reflet change sans que son modèle se déplace. L’ondulation ouvre une interrogation sur la part mouvante de toute perception."
+      "Il arrive qu’un même souvenir nous apparaisse tendre un jour, étrange un autre jour, sans que les faits anciens aient changé.",
+      "Un visage aimé peut nous sembler différent selon la lumière de notre propre instant.",
+      "Nos regards prêtent peut-être au monde quelque chose de leurs mouvements, comme l’eau prête ses courbes au paysage.",
+      "Qu’est-ce qui appartient à ce que nous voyons, et qu’est-ce qui appartient à notre manière de le rencontrer ?"
     ],
     "title": "Un ciel en mouvement",
     "horizon": "L’impermanence",
-    "opening": "Un reflet change sans que son modèle se déplace. L’ondulation ouvre une interrogation sur la part mouvante de toute perception.",
+    "opening": "Il arrive qu’un même souvenir nous apparaisse tendre un jour, étrange un autre jour, sans que les faits anciens aient changé.\n\nUn visage aimé peut nous sembler différent selon la lumière de notre propre instant.\n\nNos regards prêtent peut-être au monde quelque chose de leurs mouvements, comme l’eau prête ses courbes au paysage.\n\nQu’est-ce qui appartient à ce que nous voyons, et qu’est-ce qui appartient à notre manière de le rencontrer ?",
     "zaiku": [
       "Regarde un reflet dans l’eau,",
       "attends une légère ride,",
@@ -200,11 +227,14 @@ export const drifts:Drift[]=[
       "Dans le dessin d’un arbre, la même phrase s’écrit à une autre échelle : une branche, puis une branche plus fine.",
       "Et peut-être un petit chemin de montagne, vu de très haut, emprunterait-il une syntaxe semblable.",
       "La lumière passe entre ces lignes sans demander laquelle est la principale.",
-      "Chaque embranchement rend visibles plusieurs directions issues d’un même point. La feuille invite à contempler la pluralité des chemins sans devoir en choisir un."
+      "Une rencontre, une décision, parfois un simple retard : nos histoires bifurquent autour de points que nous ne remarquons pas toujours.",
+      "Il y a les chemins effectivement empruntés, et ceux auxquels nous repensons sans pouvoir savoir ce qu’ils seraient devenus.",
+      "Une vie n’est peut-être pas une seule ligne. Elle porte aussi le voisinage des possibles auxquels elle n’a pas donné suite.",
+      "Quels chemins non parcourus demeurent, discrètement, dans le paysage de nos choix ?"
     ],
     "title": "La carte des possibles",
     "horizon": "Les possibles",
-    "opening": "Chaque embranchement rend visibles plusieurs directions issues d’un même point. La feuille invite à contempler la pluralité des chemins sans devoir en choisir un.",
+    "opening": "Une rencontre, une décision, parfois un simple retard : nos histoires bifurquent autour de points que nous ne remarquons pas toujours.\n\nIl y a les chemins effectivement empruntés, et ceux auxquels nous repensons sans pouvoir savoir ce qu’ils seraient devenus.\n\nUne vie n’est peut-être pas une seule ligne. Elle porte aussi le voisinage des possibles auxquels elle n’a pas donné suite.\n\nQuels chemins non parcourus demeurent, discrètement, dans le paysage de nos choix ?",
     "zaiku": [
       "Place une feuille devant le jour,",
       "suis une nervure jusqu’à sa bifurcation,",
@@ -221,11 +251,14 @@ export const drifts:Drift[]=[
       "La matière n’a pas choisi de dessiner un arbre ; elle a simplement laissé apparaître ses lignes de tension.",
       "Un trait devient un réseau, et le mur contient soudain une carte sans légende.",
       "Dans les plus petits embranchements, la pierre semble continuer sa phrase.",
-      "Une fissure rend visible la multiplicité de chemins que peut ouvrir une rencontre avec la matière. Elle invite à regarder la transformation sans l’idéaliser."
+      "Un projet rencontre quelquefois une limite et l’histoire prend une direction qui n’était inscrite dans aucun plan.",
+      "Il arrive aussi qu’une parole, un événement ou une difficulté ouvre plusieurs suites possibles, sans que l’on puisse leur donner immédiatement un sens.",
+      "Les embranchements ne rendent pas les obstacles souhaitables. Ils montrent seulement que la suite d’une ligne n’est pas toujours contenue dans son début.",
+      "Que savons-nous vraiment des directions qu’un chemin peut encore prendre ?"
     ],
     "title": "Une géographie imprévue",
     "horizon": "Les possibles",
-    "opening": "Une fissure rend visible la multiplicité de chemins que peut ouvrir une rencontre avec la matière. Elle invite à regarder la transformation sans l’idéaliser.",
+    "opening": "Un projet rencontre quelquefois une limite et l’histoire prend une direction qui n’était inscrite dans aucun plan.\n\nIl arrive aussi qu’une parole, un événement ou une difficulté ouvre plusieurs suites possibles, sans que l’on puisse leur donner immédiatement un sens.\n\nLes embranchements ne rendent pas les obstacles souhaitables. Ils montrent seulement que la suite d’une ligne n’est pas toujours contenue dans son début.\n\nQue savons-nous vraiment des directions qu’un chemin peut encore prendre ?",
     "zaiku": [
       "Cherche une fissure dans un mur,",
       "suis-la jusqu’à un embranchement,",
@@ -242,11 +275,14 @@ export const drifts:Drift[]=[
       "Il n’est pas nécessaire d’y lire un destin : le relief de la peau suffit à raconter la souplesse de la matière.",
       "Au creux de la main, des chemins changent légèrement de forme quand les doigts se plient.",
       "La carte et le territoire ne font ici qu’une seule chose.",
-      "La paume offre une géographie dont les lignes se transforment avec les gestes. Elle invite à éprouver le rapport entre une forme familière et ses variations."
+      "Une main apprend au fil des années des gestes différents : écrire, réparer, saluer, accueillir, laisser partir.",
+      "Le même territoire offre de nouveaux passages selon la façon dont il se déplie.",
+      "Peut-être en va-t-il ainsi de certaines possibilités humaines : elles se découvrent en faisant un geste que l’on n’avait encore jamais essayé.",
+      "Combien de chemins familiers changent de dessin lorsque nous les abordons autrement ?"
     ],
     "title": "Un territoire vivant",
     "horizon": "Les possibles",
-    "opening": "La paume offre une géographie dont les lignes se transforment avec les gestes. Elle invite à éprouver le rapport entre une forme familière et ses variations.",
+    "opening": "Une main apprend au fil des années des gestes différents : écrire, réparer, saluer, accueillir, laisser partir.\n\nLe même territoire offre de nouveaux passages selon la façon dont il se déplie.\n\nPeut-être en va-t-il ainsi de certaines possibilités humaines : elles se découvrent en faisant un geste que l’on n’avait encore jamais essayé.\n\nCombien de chemins familiers changent de dessin lorsque nous les abordons autrement ?",
     "zaiku": [
       "Ouvre doucement ta main,",
       "suis deux lignes qui se séparent,",
@@ -263,11 +299,14 @@ export const drifts:Drift[]=[
       "Le café prête à l’espace un dessin qui ne peut être encadré.",
       "Et lorsque la dernière volute s’efface, le parfum continue son voyage sans silhouette.",
       "Il demeure quelque chose de la forme dans la pièce, mais aucun trait ne permet de la retrouver.",
-      "La vapeur invite à rester un instant auprès d’une forme indéterminée, sans exiger qu’elle devienne identifiable. Elle ouvre une expérience de l’incertitude perceptive."
+      "Avant de trouver ses mots, une envie peut n’être qu’une nuance, une impression difficile à saisir.",
+      "Certaines périodes de l’existence ressemblent à ces formes dont on aperçoit le mouvement sans connaître encore le contour.",
+      "Une amitié, un projet, une préférence prennent parfois forme longtemps avant de pouvoir être nommés.",
+      "Quelle place laissons-nous à ce qui existe déjà sans avoir encore trouvé son nom ?"
     ],
     "title": "Avant le contour",
     "horizon": "L’incertitude",
-    "opening": "La vapeur invite à rester un instant auprès d’une forme indéterminée, sans exiger qu’elle devienne identifiable. Elle ouvre une expérience de l’incertitude perceptive.",
+    "opening": "Avant de trouver ses mots, une envie peut n’être qu’une nuance, une impression difficile à saisir.\n\nCertaines périodes de l’existence ressemblent à ces formes dont on aperçoit le mouvement sans connaître encore le contour.\n\nUne amitié, un projet, une préférence prennent parfois forme longtemps avant de pouvoir être nommés.\n\nQuelle place laissons-nous à ce qui existe déjà sans avoir encore trouvé son nom ?",
     "zaiku": [
       "Regarde la vapeur d’une tasse,",
       "suis une volute qui se défait,",
@@ -284,11 +323,14 @@ export const drifts:Drift[]=[
       "À l’intérieur du verre, les distances semblent changer de nature : les formes deviennent des nuances.",
       "On ne sait plus exactement où commence le blanc, ni où se termine le transparent.",
       "Le paysage entier s’éclaircit, et le premier nuage n’a plus de contour séparé.",
-      "Le mélange rend la frontière progressivement indécidable. Il invite à contempler les états intermédiaires, là où les distinctions cessent d’être nettes."
+      "Entre deux décisions, entre deux manières de se définir, il existe parfois des moments que les mots ne découpent pas nettement.",
+      "Nous pouvons appartenir à plusieurs mondes, éprouver des sentiments mêlés, traverser des âges dont les frontières restent incertaines.",
+      "Comme les nuances de ce verre, ces expériences ne se laissent pas toujours répartir entre deux catégories.",
+      "Que découvrons-nous lorsque nous regardons aussi les nuances entre les choses ?"
     ],
     "title": "Des frontières de brume",
     "horizon": "L’incertitude",
-    "opening": "Le mélange rend la frontière progressivement indécidable. Il invite à contempler les états intermédiaires, là où les distinctions cessent d’être nettes.",
+    "opening": "Entre deux décisions, entre deux manières de se définir, il existe parfois des moments que les mots ne découpent pas nettement.\n\nNous pouvons appartenir à plusieurs mondes, éprouver des sentiments mêlés, traverser des âges dont les frontières restent incertaines.\n\nComme les nuances de ce verre, ces expériences ne se laissent pas toujours répartir entre deux catégories.\n\nQue découvrons-nous lorsque nous regardons aussi les nuances entre les choses ?",
     "zaiku": [
       "Verse un peu de lait dans l’eau,",
       "regarde le bord du nuage,",
@@ -305,11 +347,14 @@ export const drifts:Drift[]=[
       "Comme si le monde avait momentanément oublié son dessin et ne gardait que son aquarelle.",
       "Une petite trouée dans la buée laisse revenir un fragment net du paysage.",
       "Le flou et le détail se partagent la même vitre.",
-      "La buée ne supprime pas le paysage : elle modifie la manière dont il apparaît. Cette contemplation ouvre la possibilité d’un regard moins attaché à la netteté."
+      "On ne connaît jamais entièrement l’histoire d’une personne que l’on rencontre, même lorsque son visage nous est familier.",
+      "Une impression peut rester floue, puis un geste inattendu ouvrir une petite fenêtre sur ce que nous ignorions.",
+      "Et quelquefois ce détail nouveau ne dissipe pas tout le mystère ; il lui donne une autre profondeur.",
+      "Quelle part d’inconnu demeure dans les mondes que nous croyons connaître ?"
     ],
     "title": "Le monde avant ses lignes",
     "horizon": "L’incertitude",
-    "opening": "La buée ne supprime pas le paysage : elle modifie la manière dont il apparaît. Cette contemplation ouvre la possibilité d’un regard moins attaché à la netteté.",
+    "opening": "On ne connaît jamais entièrement l’histoire d’une personne que l’on rencontre, même lorsque son visage nous est familier.\n\nUne impression peut rester floue, puis un geste inattendu ouvrir une petite fenêtre sur ce que nous ignorions.\n\nEt quelquefois ce détail nouveau ne dissipe pas tout le mystère ; il lui donne une autre profondeur.\n\nQuelle part d’inconnu demeure dans les mondes que nous croyons connaître ?",
     "zaiku": [
       "Cherche une vitre embuée,",
       "regarde une forme derrière le voile,",
@@ -326,11 +371,14 @@ export const drifts:Drift[]=[
       "Il suffirait de changer d’angle pour que toute cette géographie change d’heure.",
       "Le relief écrit une alternance de lumière et de silence, sans que le tronc se déplace.",
       "Les aspérités ne cachent pas le dessin : elles le rendent visible.",
-      "L’écorce rend visibles les contrastes grâce à ses aspérités. Elle invite à éprouver comment un changement de perspective transforme la perception d’un relief."
+      "Nos histoires sont faites d’heures lumineuses et d’autres plus obscures, de reliefs que l’on ne voit pas sous tous les angles.",
+      "Un souvenir raconté par deux personnes peut présenter des crêtes et des creux différents, comme le même bois sous deux lumières.",
+      "Il n’est pas nécessaire de rendre toutes les aspérités belles pour reconnaître qu’elles existent dans le dessin.",
+      "Que devient un relief lorsque le regard se déplace autour de lui ?"
     ],
     "title": "Les reliefs du jour",
     "horizon": "Les contrastes",
-    "opening": "L’écorce rend visibles les contrastes grâce à ses aspérités. Elle invite à éprouver comment un changement de perspective transforme la perception d’un relief.",
+    "opening": "Nos histoires sont faites d’heures lumineuses et d’autres plus obscures, de reliefs que l’on ne voit pas sous tous les angles.\n\nUn souvenir raconté par deux personnes peut présenter des crêtes et des creux différents, comme le même bois sous deux lumières.\n\nIl n’est pas nécessaire de rendre toutes les aspérités belles pour reconnaître qu’elles existent dans le dessin.\n\nQue devient un relief lorsque le regard se déplace autour de lui ?",
     "zaiku": [
       "Regarde une écorce de côté,",
       "suis l’alternance des creux et des crêtes,",
@@ -347,11 +395,14 @@ export const drifts:Drift[]=[
       "Le jour s’arrête à certaines arêtes et repart de l’autre côté sous une autre nuance.",
       "Une carte du relief apparaît dans un objet qui était plat quelques secondes auparavant.",
       "Même déplié, le papier gardera quelques lignes de ce paysage.",
-      "Les plis donnent du relief à une surface mince. Ils invitent à contempler les traces d’une transformation, sans réduire la matière à son état d’origine."
+      "Certains événements laissent des plis dans nos manières de parler, d’attendre ou de rencontrer les autres.",
+      "Une vie peut retrouver des gestes familiers sans que toutes les traces du passé disparaissent.",
+      "Le papier ne raconte ni une victoire ni un échec. Il offre seulement cette image : celle d’une surface qui a connu une transformation.",
+      "Quelles traces d’un ancien mouvement restent visibles dans les choses redevenues immobiles ?"
     ],
     "title": "Une montagne de papier",
     "horizon": "Les contrastes",
-    "opening": "Les plis donnent du relief à une surface mince. Ils invitent à contempler les traces d’une transformation, sans réduire la matière à son état d’origine.",
+    "opening": "Certains événements laissent des plis dans nos manières de parler, d’attendre ou de rencontrer les autres.\n\nUne vie peut retrouver des gestes familiers sans que toutes les traces du passé disparaissent.\n\nLe papier ne raconte ni une victoire ni un échec. Il offre seulement cette image : celle d’une surface qui a connu une transformation.\n\nQuelles traces d’un ancien mouvement restent visibles dans les choses redevenues immobiles ?",
     "zaiku": [
       "Observe un papier froissé,",
       "suis une arête de lumière,",
@@ -368,11 +419,14 @@ export const drifts:Drift[]=[
       "Le curseur déplace un seuil minuscule : derrière lui, les interruptions deviennent une continuité.",
       "Le dessin n’a pas cessé d’être dentelé ; il a simplement trouvé une autre relation avec son voisin.",
       "Une petite frontière de métal s’est changée en couture.",
-      "Les dents opposées montrent comment des contrastes peuvent s’ajuster sans disparaître. Elles ouvrent une interrogation sur les relations entre différence et continuité."
+      "Deux personnes peuvent avoir des rythmes et des manières de penser très différents, et cependant trouver des gestes qui s’accordent.",
+      "Une discussion n’efface pas toujours les désaccords ; elle dessine parfois un lieu précis où deux positions peuvent se rejoindre.",
+      "Comme les dents qui s’ajustent, certaines formes de continuité se composent à partir de différences.",
+      "Quels accords existent sans que les différences aient besoin de disparaître ?"
     ],
     "title": "L’espace entre les pointes",
     "horizon": "Les contrastes",
-    "opening": "Les dents opposées montrent comment des contrastes peuvent s’ajuster sans disparaître. Elles ouvrent une interrogation sur les relations entre différence et continuité.",
+    "opening": "Deux personnes peuvent avoir des rythmes et des manières de penser très différents, et cependant trouver des gestes qui s’accordent.\n\nUne discussion n’efface pas toujours les désaccords ; elle dessine parfois un lieu précis où deux positions peuvent se rejoindre.\n\nComme les dents qui s’ajustent, certaines formes de continuité se composent à partir de différences.\n\nQuels accords existent sans que les différences aient besoin de disparaître ?",
     "zaiku": [
       "Observe une fermeture éclair,",
       "suis les creux entre ses dents,",
@@ -389,11 +443,14 @@ export const drifts:Drift[]=[
       "Chaque graine possède son propre départ, et toutes ont partagé le même centre.",
       "Le vent peut changer cette étoile immobile en une multitude de trajectoires.",
       "Le cercle se défait sans que les voyages qu’il contenait disparaissent.",
-      "Le pissenlit donne à voir un centre commun et plusieurs directions. Il invite à contempler le passage d’une forme réunie à une pluralité de trajectoires."
+      "Des enfants grandissent dans une même maison, puis découvrent des lieux et des histoires que leurs proches ne connaîtront pas de la même façon.",
+      "Un enseignement, une chanson, une idée peuvent aussi se disperser et prendre des directions inattendues.",
+      "Une origine commune n’écrit pas tous les voyages qu’elle rend possibles.",
+      "Que devient ce que nous transmettons lorsqu’il commence sa propre trajectoire ?"
     ],
     "title": "Des départs minuscules",
     "horizon": "Le déploiement",
-    "opening": "Le pissenlit donne à voir un centre commun et plusieurs directions. Il invite à contempler le passage d’une forme réunie à une pluralité de trajectoires.",
+    "opening": "Des enfants grandissent dans une même maison, puis découvrent des lieux et des histoires que leurs proches ne connaîtront pas de la même façon.\n\nUn enseignement, une chanson, une idée peuvent aussi se disperser et prendre des directions inattendues.\n\nUne origine commune n’écrit pas tous les voyages qu’elle rend possibles.\n\nQue devient ce que nous transmettons lorsqu’il commence sa propre trajectoire ?",
     "zaiku": [
       "Cherche un pissenlit blanc,",
       "suis les rayons depuis leur cœur,",
@@ -410,11 +467,14 @@ export const drifts:Drift[]=[
       "Comme si des rayons, plutôt que de traverser l’air, avaient appris à devenir jus et couleur.",
       "Le centre relie des directions que le bord éloigne les unes des autres.",
       "Et le parfum se répand à son tour, bien au-delà du dessin visible.",
-      "Les quartiers rendent sensibles plusieurs directions autour d’une même origine. Le fruit ouvre une contemplation de la multiplicité contenue dans une unité."
+      "Autour d’un même événement, plusieurs récits peuvent se former, chacun éclairant une part différente de ce qui a eu lieu.",
+      "Les membres d’une même famille partagent parfois des origines et pourtant des mémoires singulières.",
+      "Comme les quartiers du fruit, les directions s’éloignent tout en conservant la trace d’un centre partagé.",
+      "Combien de mondes différents peuvent prendre naissance autour d’un même souvenir ?"
     ],
     "title": "Le soleil du fruit",
     "horizon": "Le déploiement",
-    "opening": "Les quartiers rendent sensibles plusieurs directions autour d’une même origine. Le fruit ouvre une contemplation de la multiplicité contenue dans une unité.",
+    "opening": "Autour d’un même événement, plusieurs récits peuvent se former, chacun éclairant une part différente de ce qui a eu lieu.\n\nLes membres d’une même famille partagent parfois des origines et pourtant des mémoires singulières.\n\nComme les quartiers du fruit, les directions s’éloignent tout en conservant la trace d’un centre partagé.\n\nCombien de mondes différents peuvent prendre naissance autour d’un même souvenir ?",
     "zaiku": [
       "Coupe un agrume en travers,",
       "regarde ses quartiers s’ouvrir,",
@@ -431,11 +491,14 @@ export const drifts:Drift[]=[
       "Le sol, les murs, les objets prennent chacun leur part de ce rayonnement.",
       "La lumière ne dessine pas toujours ses lignes dans l’air, mais les choses en révèlent les chemins.",
       "Un petit centre suffit à changer la géographie de toute une pièce.",
-      "Une source lumineuse transforme plusieurs surfaces sans les rendre identiques. Elle invite à observer la manière dont une présence se déploie à travers ses relations."
+      "Une parole peut être reçue comme un encouragement par quelqu’un, comme une question par un autre, comme un simple souvenir par un troisième.",
+      "Une présence n’a pas nécessairement le même éclat pour toutes les personnes qu’elle rencontre.",
+      "Ce qui émane de nous prend une part de sa forme dans les lieux et les regards qui l’accueillent.",
+      "Que devient notre présence au-delà du point depuis lequel nous la percevons ?"
     ],
     "title": "Une lumière qui voyage",
     "horizon": "Le déploiement",
-    "opening": "Une source lumineuse transforme plusieurs surfaces sans les rendre identiques. Elle invite à observer la manière dont une présence se déploie à travers ses relations.",
+    "opening": "Une parole peut être reçue comme un encouragement par quelqu’un, comme une question par un autre, comme un simple souvenir par un troisième.\n\nUne présence n’a pas nécessairement le même éclat pour toutes les personnes qu’elle rencontre.\n\nCe qui émane de nous prend une part de sa forme dans les lieux et les regards qui l’accueillent.\n\nQue devient notre présence au-delà du point depuis lequel nous la percevons ?",
     "zaiku": [
       "Regarde une lampe allumée,",
       "suis sa lumière sur trois objets,",
@@ -452,11 +515,14 @@ export const drifts:Drift[]=[
       "Un chemin n’a pas besoin de devenir celui de son voisin pour participer à une même étoffe.",
       "Le moindre pli déplace ensemble une multitude de rencontres minuscules.",
       "La lumière révèle ici ou là une maille, comme une fenêtre dans un paysage tissé.",
-      "Le tissu rend visible une relation qui ne supprime pas les différences entre les fils. Il invite à contempler ce qui se constitue entre des trajectoires distinctes."
+      "Nous empruntons des expressions, des recettes, des manières de rire à des personnes qui nous ont accompagnés.",
+      "Nos histoires se croisent sans que l’on puisse toujours distinguer ce qui vient de chacune dans le dessin commun.",
+      "Une relation peut donner naissance à des habitudes, des récits, des inventions dont personne n’aurait été l’unique auteur.",
+      "Quels fils d’autres existences traversent encore la trame de nos journées ?"
     ],
     "title": "L’étoffe des rencontres",
     "horizon": "L’interdépendance",
-    "opening": "Le tissu rend visible une relation qui ne supprime pas les différences entre les fils. Il invite à contempler ce qui se constitue entre des trajectoires distinctes.",
+    "opening": "Nous empruntons des expressions, des recettes, des manières de rire à des personnes qui nous ont accompagnés.\n\nNos histoires se croisent sans que l’on puisse toujours distinguer ce qui vient de chacune dans le dessin commun.\n\nUne relation peut donner naissance à des habitudes, des récits, des inventions dont personne n’aurait été l’unique auteur.\n\nQuels fils d’autres existences traversent encore la trame de nos journées ?",
     "zaiku": [
       "Regarde les mailles d’un tissu,",
       "suis un fil au-delà d’un croisement,",
@@ -473,11 +539,14 @@ export const drifts:Drift[]=[
       "Le jour a tissé entre eux une rencontre sans contact.",
       "Puis le soleil avance et le croisement change de place, sans effacer les objets qui l’ont rendu possible.",
       "Il reste sur le mur une autre composition, faite des mêmes présences.",
-      "Les ombres composent un dessin commun sans confondre les objets. Elles ouvrent une contemplation de la rencontre qui laisse subsister la singularité."
+      "Deux êtres éloignés peuvent garder une chanson, un souvenir ou une attention en commun.",
+      "Il existe aussi des rencontres fugaces qui font apparaître entre deux inconnus quelque chose qui ne préexistait à aucun.",
+      "Comme les ombres, les histoires peuvent composer une figure ensemble sans perdre la singularité de leurs origines.",
+      "Quelles formes naissent entre nous, sans appartenir tout à fait à l’un ou à l’autre ?"
     ],
     "title": "Se rencontrer sans se toucher",
     "horizon": "L’altérité",
-    "opening": "Les ombres composent un dessin commun sans confondre les objets. Elles ouvrent une contemplation de la rencontre qui laisse subsister la singularité.",
+    "opening": "Deux êtres éloignés peuvent garder une chanson, un souvenir ou une attention en commun.\n\nIl existe aussi des rencontres fugaces qui font apparaître entre deux inconnus quelque chose qui ne préexistait à aucun.\n\nComme les ombres, les histoires peuvent composer une figure ensemble sans perdre la singularité de leurs origines.\n\nQuelles formes naissent entre nous, sans appartenir tout à fait à l’un ou à l’autre ?",
     "zaiku": [
       "Cherche deux ombres qui se croisent,",
       "regarde le dessin de leur rencontre,",
@@ -494,11 +563,14 @@ export const drifts:Drift[]=[
       "Comme un tissu dont les ouvertures seraient aussi importantes que les fils.",
       "Un dernier croisement peut tenir ensemble ces chemins opposés.",
       "Et dans le geste ordinaire de dénouer, le dessin retrouve ses deux lignes séparées.",
-      "Le croisement des lacets fait apparaître des intervalles autant que des liens. Il invite à considérer les espaces qui rendent une relation possible."
+      "Dans une relation, des moments partagés alternent souvent avec des moments vécus séparément.",
+      "Une conversation respire grâce à ses pauses autant qu’à ses paroles. Un lien peut comporter des distances qui ne sont pas forcément des ruptures.",
+      "Les lacets rendent visible un dessin où les croisements et les intervalles sont également présents.",
+      "Quel dessin forment les rencontres et les espaces qui les séparent ?"
     ],
     "title": "Le vide tissé",
     "horizon": "L’interdépendance",
-    "opening": "Le croisement des lacets fait apparaître des intervalles autant que des liens. Il invite à considérer les espaces qui rendent une relation possible.",
+    "opening": "Dans une relation, des moments partagés alternent souvent avec des moments vécus séparément.\n\nUne conversation respire grâce à ses pauses autant qu’à ses paroles. Un lien peut comporter des distances qui ne sont pas forcément des ruptures.\n\nLes lacets rendent visible un dessin où les croisements et les intervalles sont également présents.\n\nQuel dessin forment les rencontres et les espaces qui les séparent ?",
     "zaiku": [
       "Observe deux lacets croisés,",
       "suis chacun de leurs chemins,",
@@ -515,11 +587,14 @@ export const drifts:Drift[]=[
       "L’eau redistribue une immensité en petites surfaces de lumière.",
       "Chaque fragment offre un autre angle, et le regard peut voyager entre ces versions du même ciel.",
       "Lorsque l’eau se calme, les morceaux se retrouvent dans un reflet plus continu.",
-      "Les fragments du reflet donnent plusieurs versions d’un même paysage. Ils invitent à contempler la coexistence de perspectives différentes sans rechercher une image unique."
+      "Une même personne peut apparaître différente aux yeux d’un ami, d’un enfant, d’un collègue ou d’un inconnu.",
+      "Aucun de ces regards ne contient à lui seul toute son histoire. Chacun en recueille certains reflets.",
+      "Nos propres souvenirs sont parfois de petits éclats d’une vie dont nous ne possédons pas l’image entière.",
+      "Peut-on contempler une immensité sans avoir besoin de la réunir dans un seul miroir ?"
     ],
     "title": "Un ciel en éclats",
     "horizon": "La pluralité",
-    "opening": "Les fragments du reflet donnent plusieurs versions d’un même paysage. Ils invitent à contempler la coexistence de perspectives différentes sans rechercher une image unique.",
+    "opening": "Une même personne peut apparaître différente aux yeux d’un ami, d’un enfant, d’un collègue ou d’un inconnu.\n\nAucun de ces regards ne contient à lui seul toute son histoire. Chacun en recueille certains reflets.\n\nNos propres souvenirs sont parfois de petits éclats d’une vie dont nous ne possédons pas l’image entière.\n\nPeut-on contempler une immensité sans avoir besoin de la réunir dans un seul miroir ?",
     "zaiku": [
       "Observe un ciel reflété dans l’eau,",
       "suis ses éclats de lumière,",
@@ -536,11 +611,14 @@ export const drifts:Drift[]=[
       "Le vide entre les morceaux dessine lui aussi un réseau.",
       "De près, chaque îlot porte une nuance, une histoire de matière légèrement différente.",
       "Le mur demeure entier, même lorsque son dessin est fait de fragments.",
-      "Les fissures font apparaître une pluralité de morceaux et d’intervalles. Elles ouvrent une contemplation de ce qui subsiste dans un ensemble transformé."
+      "Nous conservons parfois d’une période de notre vie quelques images disjointes : une odeur, un vêtement, une phrase, une lumière.",
+      "Entre ces fragments restent des espaces dont la mémoire ne restitue pas toujours le contenu.",
+      "Une histoire peut demeurer importante même lorsqu’elle ne se laisse pas raconter d’un seul trait.",
+      "Quelles îles de mémoire émergent encore du paysage de nos jours anciens ?"
     ],
     "title": "Les îles du mur",
     "horizon": "La discontinuité",
-    "opening": "Les fissures font apparaître une pluralité de morceaux et d’intervalles. Elles ouvrent une contemplation de ce qui subsiste dans un ensemble transformé.",
+    "opening": "Nous conservons parfois d’une période de notre vie quelques images disjointes : une odeur, un vêtement, une phrase, une lumière.\n\nEntre ces fragments restent des espaces dont la mémoire ne restitue pas toujours le contenu.\n\nUne histoire peut demeurer importante même lorsqu’elle ne se laisse pas raconter d’un seul trait.\n\nQuelles îles de mémoire émergent encore du paysage de nos jours anciens ?",
     "zaiku": [
       "Cherche une peinture craquelée,",
       "regarde les îlots qu’elle dessine,",
@@ -557,11 +635,14 @@ export const drifts:Drift[]=[
       "Comme une phrase faite de mots séparés dont les silences permettent la lecture.",
       "La lumière révèle des différences entre les carreaux, même lorsqu’ils semblent identiques de loin.",
       "Un pas traverse plusieurs fragments sans avoir à compter leurs frontières.",
-      "Le carrelage rend visible la composition d’un ensemble à partir de parties séparées. Il invite à regarder les intervalles comme des éléments du dessin."
+      "Une journée est faite de gestes distincts : un salut, un travail, une attente, un repas, un instant de solitude.",
+      "Chacun pourrait sembler presque insignifiant lorsqu’on le regarde seul.",
+      "Et pourtant leur voisinage compose une journée qui n’existerait pas de la même manière sans eux ni sans leurs intervalles.",
+      "Quel dessin forment ces fragments de vie que nous traversons souvent sans les regarder ?"
     ],
     "title": "Une surface de fragments",
     "horizon": "La pluralité",
-    "opening": "Le carrelage rend visible la composition d’un ensemble à partir de parties séparées. Il invite à regarder les intervalles comme des éléments du dessin.",
+    "opening": "Une journée est faite de gestes distincts : un salut, un travail, une attente, un repas, un instant de solitude.\n\nChacun pourrait sembler presque insignifiant lorsqu’on le regarde seul.\n\nEt pourtant leur voisinage compose une journée qui n’existerait pas de la même manière sans eux ni sans leurs intervalles.\n\nQuel dessin forment ces fragments de vie que nous traversons souvent sans les regarder ?",
     "zaiku": [
       "Observe un sol carrelé,",
       "suis une ligne entre deux carreaux,",
@@ -578,11 +659,14 @@ export const drifts:Drift[]=[
       "Deux petits mondes deviennent un seul reflet sans que le ciel ait eu besoin de bouger.",
       "Cette eau a peut-être traversé des nuages, des feuilles, des rivières ; ses voyages se rejoignent un instant sur le verre.",
       "La goutte nouvelle poursuit sa descente et laisse derrière elle un chemin transparent.",
-      "Deux gouttes se rejoignent et produisent une forme nouvelle. La convergence invite à contempler la transformation qu’une rencontre rend possible, sans en imposer le sens."
+      "Certaines rencontres humaines ressemblent peut-être à cela : deux histoires qui se croisent et font naître une histoire qui n’appartenait jusque-là à personne.",
+      "Deux regards peuvent découvrir ensemble un horizon qu’aucun ne pouvait apercevoir seul, tout en restant deux regards singuliers.",
+      "Et parfois, une rencontre très brève suffit à infléchir une trajectoire dont on ne connaîtra la suite que bien plus tard.",
+      "Combien de rencontres continuent de cheminer en nous, longtemps après avoir eu lieu ?"
     ],
     "title": "Deux horizons",
     "horizon": "La rencontre",
-    "opening": "Deux gouttes se rejoignent et produisent une forme nouvelle. La convergence invite à contempler la transformation qu’une rencontre rend possible, sans en imposer le sens.",
+    "opening": "Certaines rencontres humaines ressemblent peut-être à cela : deux histoires qui se croisent et font naître une histoire qui n’appartenait jusque-là à personne.\n\nDeux regards peuvent découvrir ensemble un horizon qu’aucun ne pouvait apercevoir seul, tout en restant deux regards singuliers.\n\nEt parfois, une rencontre très brève suffit à infléchir une trajectoire dont on ne connaîtra la suite que bien plus tard.\n\nCombien de rencontres continuent de cheminer en nous, longtemps après avoir eu lieu ?",
     "zaiku": [
       "Après la pluie, regarde une vitre,",
       "suis deux gouttes qui se rapprochent,",
@@ -599,11 +683,14 @@ export const drifts:Drift[]=[
       "Comme deux ruisseaux dont les eaux ne dessinent plus de frontière à leur rencontre.",
       "En remontant du regard, on retrouve pourtant les deux origines du dessin.",
       "Le paysage contient à la fois les départs distincts et leur passage commun.",
-      "Deux chemins rejoignent un passage commun sans effacer leurs origines. Ils invitent à éprouver la différence entre des trajectoires et le lieu de leur rencontre."
+      "Deux personnes peuvent arriver au même rendez-vous après des années, des lieux et des expériences entièrement différents.",
+      "Leur passage commun ne raconte pas tout ce qui les a conduites jusque-là. Chacune apporte des paysages que l’autre n’a pas traversés.",
+      "Il existe des projets, des amitiés, des conversations où plusieurs chemins poursuivent ensemble une partie de leur trajet.",
+      "Quels mondes singuliers se rejoignent dans les passages que nous partageons ?"
     ],
     "title": "Un passage commun",
     "horizon": "La rencontre",
-    "opening": "Deux chemins rejoignent un passage commun sans effacer leurs origines. Ils invitent à éprouver la différence entre des trajectoires et le lieu de leur rencontre.",
+    "opening": "Deux personnes peuvent arriver au même rendez-vous après des années, des lieux et des expériences entièrement différents.\n\nLeur passage commun ne raconte pas tout ce qui les a conduites jusque-là. Chacune apporte des paysages que l’autre n’a pas traversés.\n\nIl existe des projets, des amitiés, des conversations où plusieurs chemins poursuivent ensemble une partie de leur trajet.\n\nQuels mondes singuliers se rejoignent dans les passages que nous partageons ?",
     "zaiku": [
       "Cherche deux chemins qui se rejoignent,",
       "remonte chacun du regard,",
@@ -620,11 +707,14 @@ export const drifts:Drift[]=[
       "Le tissu dessine des vallées dont les orientations se rencontrent sans se confondre.",
       "Puis la main s’ouvre et les lignes retrouvent de l’espace.",
       "Le point de rencontre n’a laissé qu’une légère mémoire dans quelques plis.",
-      "Un pli rassemble des directions éloignées sans abolir la surface qui les porte. Il invite à contempler une proximité qui se compose puis se défait."
+      "Autour d’une table, d’un projet, d’un événement, des personnes venues de lieux éloignés peuvent se retrouver très proches un instant.",
+      "Puis chacune reprend son chemin, et la proximité laisse parfois un léger pli dans les jours qui suivent.",
+      "Un rassemblement ne contient pas la totalité des existences qu’il réunit ; il en fait se rencontrer quelques lignes.",
+      "Que reste-t-il d’un moment où plusieurs distances se sont rassemblées ?"
     ],
     "title": "Le point des distances",
     "horizon": "La rencontre",
-    "opening": "Un pli rassemble des directions éloignées sans abolir la surface qui les porte. Il invite à contempler une proximité qui se compose puis se défait.",
+    "opening": "Autour d’une table, d’un projet, d’un événement, des personnes venues de lieux éloignés peuvent se retrouver très proches un instant.\n\nPuis chacune reprend son chemin, et la proximité laisse parfois un léger pli dans les jours qui suivent.\n\nUn rassemblement ne contient pas la totalité des existences qu’il réunit ; il en fait se rencontrer quelques lignes.\n\nQue reste-t-il d’un moment où plusieurs distances se sont rassemblées ?",
     "zaiku": [
       "Rassemble un coin de tissu,",
       "suis les plis vers tes doigts,",
@@ -641,11 +731,14 @@ export const drifts:Drift[]=[
       "Chaque crête prend une nuance particulière de lumière, malgré la direction commune.",
       "La répétition rend perceptible la plus petite différence entre deux reliefs.",
       "L’eau n’est plus là, mais son mouvement demeure lisible dans le sable.",
-      "Des sillons voisins rendent perceptibles des variations dans une direction commune. Ils invitent à éprouver la singularité qui demeure au sein de la répétition."
+      "Des personnes peuvent traverser la même époque, exercer le même métier ou habiter la même rue sans éprouver une histoire identique.",
+      "Le voisinage de leurs trajectoires fait apparaître des détails qui seraient restés invisibles dans une seule ligne.",
+      "Comme les sillons, une direction commune peut accueillir des variations infiniment discrètes.",
+      "Que remarquons-nous de la singularité des autres lorsque nous regardons leurs chemins côte à côte ?"
     ],
     "title": "Une partition de sable",
     "horizon": "La coexistence",
-    "opening": "Des sillons voisins rendent perceptibles des variations dans une direction commune. Ils invitent à éprouver la singularité qui demeure au sein de la répétition.",
+    "opening": "Des personnes peuvent traverser la même époque, exercer le même métier ou habiter la même rue sans éprouver une histoire identique.\n\nLe voisinage de leurs trajectoires fait apparaître des détails qui seraient restés invisibles dans une seule ligne.\n\nComme les sillons, une direction commune peut accueillir des variations infiniment discrètes.\n\nQue remarquons-nous de la singularité des autres lorsque nous regardons leurs chemins côte à côte ?",
     "zaiku": [
       "Cherche des sillons dans le sable,",
       "suis deux lignes côte à côte,",
@@ -662,11 +755,14 @@ export const drifts:Drift[]=[
       "La direction commune n’exige pas que les histoires soient identiques.",
       "Et la marge laisse toutes ces lignes s’arrêter à un bord que les mots pourront parfois traverser.",
       "Une page vide contient déjà une géographie de passages.",
-      "La page rend visible la distance qui permet à plusieurs lignes de coexister. Elle invite à contempler l’espace entre les trajectoires plutôt que leur seul contenu."
+      "Nous pouvons partager une maison, un horizon, une habitude, sans écrire les mêmes phrases dans nos journées.",
+      "Dans certaines relations, la proximité tient aussi à l’espace laissé entre deux histoires.",
+      "La page rend cette distance presque palpable : ni vide à combler, ni frontière forcément à franchir.",
+      "Quel espace permet à deux vies proches de garder chacune leur propre écriture ?"
     ],
     "title": "Entre deux lignes",
     "horizon": "La coexistence",
-    "opening": "La page rend visible la distance qui permet à plusieurs lignes de coexister. Elle invite à contempler l’espace entre les trajectoires plutôt que leur seul contenu.",
+    "opening": "Nous pouvons partager une maison, un horizon, une habitude, sans écrire les mêmes phrases dans nos journées.\n\nDans certaines relations, la proximité tient aussi à l’espace laissé entre deux histoires.\n\nLa page rend cette distance presque palpable : ni vide à combler, ni frontière forcément à franchir.\n\nQuel espace permet à deux vies proches de garder chacune leur propre écriture ?",
     "zaiku": [
       "Ouvre un cahier encore vierge,",
       "suis deux lignes parallèles,",
@@ -683,11 +779,14 @@ export const drifts:Drift[]=[
       "Une chaise interrompt une ligne ; un mur en recueille une autre.",
       "Le paysage de la pièce apparaît dans ces variations autour d’une direction commune.",
       "Au fil du jour, les bandes glissent ensemble et rencontrent d’autres objets.",
-      "Les bandes lumineuses suivent une direction commune et rencontrent des surfaces distinctes. Elles ouvrent une contemplation de la variation au sein d’une même orientation."
+      "Deux personnes reçoivent parfois la même nouvelle, entendent la même musique ou assistent à la même scène, sans qu’elles en gardent le même écho.",
+      "Comme les bandes lumineuses, un événement commun rencontre des histoires et des sensibilités différentes.",
+      "Ces variations font partie de ce que signifie partager un monde sans disposer d’un regard unique sur lui.",
+      "Combien de nuances peut prendre une même lumière lorsqu’elle rencontre des existences différentes ?"
     ],
     "title": "Les chemins du soleil",
     "horizon": "La coexistence",
-    "opening": "Les bandes lumineuses suivent une direction commune et rencontrent des surfaces distinctes. Elles ouvrent une contemplation de la variation au sein d’une même orientation.",
+    "opening": "Deux personnes reçoivent parfois la même nouvelle, entendent la même musique ou assistent à la même scène, sans qu’elles en gardent le même écho.\n\nComme les bandes lumineuses, un événement commun rencontre des histoires et des sensibilités différentes.\n\nCes variations font partie de ce que signifie partager un monde sans disposer d’un regard unique sur lui.\n\nCombien de nuances peut prendre une même lumière lorsqu’elle rencontre des existences différentes ?",
     "zaiku": [
       "Regarde la lumière d’un store,",
       "suis deux bandes côte à côte,",
@@ -704,11 +803,14 @@ export const drifts:Drift[]=[
       "Comme une phrase musicale reprise avec un accent différent.",
       "Chaque retour contient la mémoire du trajet qui le précède, sans reproduire exactement son instant.",
       "Le mouvement diminue jusqu’à retrouver l’immobilité du siège.",
-      "La balançoire revient sans retrouver le même instant. Elle invite à contempler la variation discrète au sein d’un geste répété."
+      "Les gestes qui reviennent chaque jour semblent parfois identiques : ouvrir une porte, saluer quelqu’un, retrouver un chemin.",
+      "Pourtant le ton d’une voix, la lumière d’un matin ou la manière d’être présent ne sont jamais tout à fait les mêmes.",
+      "La répétition offre un repère à partir duquel une petite variation peut devenir perceptible.",
+      "Qu’est-ce qui se renouvelle dans ces gestes que nous croyons toujours recommencer ?"
     ],
     "title": "Le retour différent",
     "horizon": "Les cycles",
-    "opening": "La balançoire revient sans retrouver le même instant. Elle invite à contempler la variation discrète au sein d’un geste répété.",
+    "opening": "Les gestes qui reviennent chaque jour semblent parfois identiques : ouvrir une porte, saluer quelqu’un, retrouver un chemin.\n\nPourtant le ton d’une voix, la lumière d’un matin ou la manière d’être présent ne sont jamais tout à fait les mêmes.\n\nLa répétition offre un repère à partir duquel une petite variation peut devenir perceptible.\n\nQu’est-ce qui se renouvelle dans ces gestes que nous croyons toujours recommencer ?",
     "zaiku": [
       "Observe une balançoire en mouvement,",
       "attends son retour,",
@@ -725,11 +827,14 @@ export const drifts:Drift[]=[
       "Deux géographies coexistent dans le même mouvement : le retour et le départ.",
       "Chaque tour retrouve une position familière dans un endroit différent.",
       "Le cercle emporte ainsi sa répétition vers un horizon qu’il n’a pas encore rencontré.",
-      "Une roue retrouve les mêmes positions tout en changeant de lieu. Elle rend sensible la coexistence du retour et du déplacement."
+      "Une habitude peut accompagner des transformations que l’on ne remarque qu’en regardant le chemin parcouru.",
+      "Le même rendez-vous, le même atelier, la même promenade reviennent, tandis que nos histoires continuent ailleurs.",
+      "Comme la roue, nos vies peuvent connaître des retours réguliers sans revenir au point de départ.",
+      "Quels chemins se poursuivent à travers ce qui, dans nos journées, semble tourner en rond ?"
     ],
     "title": "Revenir en avançant",
     "horizon": "Les cycles",
-    "opening": "Une roue retrouve les mêmes positions tout en changeant de lieu. Elle rend sensible la coexistence du retour et du déplacement.",
+    "opening": "Une habitude peut accompagner des transformations que l’on ne remarque qu’en regardant le chemin parcouru.\n\nLe même rendez-vous, le même atelier, la même promenade reviennent, tandis que nos histoires continuent ailleurs.\n\nComme la roue, nos vies peuvent connaître des retours réguliers sans revenir au point de départ.\n\nQuels chemins se poursuivent à travers ce qui, dans nos journées, semble tourner en rond ?",
     "zaiku": [
       "Regarde une roue qui avance,",
       "choisis un point sur sa jante,",
@@ -746,11 +851,14 @@ export const drifts:Drift[]=[
       "Un même dessin accueille donc des instants qui ne sont jamais identiques.",
       "Le cercle de l’horloge revient, tandis que le jour poursuit son chemin.",
       "Une répétition peut rendre visible tout ce qui, autour d’elle, ne se répète pas.",
-      "L’horloge répète son dessin pendant que le monde change. Elle invite à distinguer le rythme qui revient de l’instant qui ne revient pas."
+      "Une date revient chaque année, mais les personnes qui l’attendent, les liens qui l’entourent et les souvenirs qu’elle évoque peuvent changer.",
+      "Un anniversaire, un repas du dimanche, une saison : les rythmes familiers rendent quelquefois sensible le passage des années.",
+      "L’horloge ne retrouve pas le jour qu’elle a quitté ; elle retrouve seulement un dessin.",
+      "Que nous permet de percevoir ce qui revient, de tout ce qui ne revient pas ?"
     ],
     "title": "L’heure et le jour",
     "horizon": "Les cycles",
-    "opening": "L’horloge répète son dessin pendant que le monde change. Elle invite à distinguer le rythme qui revient de l’instant qui ne revient pas.",
+    "opening": "Une date revient chaque année, mais les personnes qui l’attendent, les liens qui l’entourent et les souvenirs qu’elle évoque peuvent changer.\n\nUn anniversaire, un repas du dimanche, une saison : les rythmes familiers rendent quelquefois sensible le passage des années.\n\nL’horloge ne retrouve pas le jour qu’elle a quitté ; elle retrouve seulement un dessin.\n\nQue nous permet de percevoir ce qui revient, de tout ce qui ne revient pas ?",
     "zaiku": [
       "Regarde une horloge familière,",
       "puis la lumière autour du cadran,",
